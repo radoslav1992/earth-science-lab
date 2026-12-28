@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import RockBuilder from '../../../components/rock/RockBuilder.astro';
+import LabBand from '../../../components/LabBand.astro';
+import LabAbout from '../../../components/LabAbout.astro';
 import ClassroomShare from '../../../components/ClassroomShare.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import Faq from '../../../components/Faq.astro';
@@ -73,19 +75,15 @@ const app = {
 };
 ---
 <Layout title={title} description={description} section="Rock Cycle" crumbs={[['Rock Cycle Builder']]}>
-  <noscript slot="head"><style is:inline>.rk-hint { display: none; }</style></noscript>
-  <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Virtual lab · Rocks and the rock cycle</span>
-      <h1>Rock Cycle Builder</h1>
-      <p class="lede">In this interactive rock cycle simulation, you start with a rock, or with magma, and change its conditions. Melt it, cool it, weather it, bury it or squeeze it, and see which real rock it becomes and where inside Earth each change happens.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/rock-cycle/activity/">Printable rock cycle worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
+  <noscript slot="head"><style is:inline>.tool-hint { display: none; }</style></noscript>
+  <LabBand slug="rock-cycle" title="Rock Cycle Builder" worksheet="rock cycle" url={url} />
+  <div class="lab-stage" data-unit="rock-cycle">
     <RockBuilder />
+  </div>
+  <div class="wrap" data-unit="rock-cycle">
+    <LabAbout slug="rock-cycle" kind="Virtual lab: rocks and the rock cycle">
+      <p class="lede">In this interactive rock cycle simulation, you start with a rock, or with magma, and change its conditions. Melt it, cool it, weather it, bury it or squeeze it, and see which real rock it becomes and where inside Earth each change happens.</p>
+    </LabAbout>
 
     <section class="section prose" aria-labelledby="what">
       <h2 id="what">What is the rock cycle?</h2>
@@ -103,7 +101,7 @@ const app = {
       <p>To work out which of two rocks formed first, and how many years old a rock is, try the <a href="/tools/rock-layers/">Rock Layers Lab</a>.</p>
     </section>
 
-    <section class="section" aria-labelledby="guide" style="padding-top:0">
+    <section class="section" aria-labelledby="guide">
       <div class="prose">
         <h2 id="guide">Rock field guide</h2>
         <p>Every rock in the builder, with a drawing of its texture. Texture is the best clue to how a rock formed: crystal size tells you how fast it cooled, rounded grains tell you water carried them, and lined-up minerals tell you it was squeezed.</p>
@@ -117,10 +115,10 @@ const app = {
       ))}
     </section>
 
-    <section class="section rk-table" aria-labelledby="where" style="padding-top:0">
+    <section class="section rk-table" aria-labelledby="where">
       <h2 id="where">Where each process happens</h2>
       <p class="prose">Every process needs its own conditions. Weathering happens only at the surface, where rain, ice and wind can reach the rock. Metamorphism and melting happen deep underground, where it is hot and the rock above presses down hard. All of these values are rough ranges.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="group" aria-label="Table">
         <table>
           <thead><tr><th scope="col">Process</th><th scope="col">Where</th><th scope="col">Depth</th><th scope="col">Temperature</th><th scope="col">Pressure</th><th scope="col">Time</th><th scope="col">Energy</th></tr></thead>
           <tbody>
@@ -141,7 +139,7 @@ const app = {
       <p class="muted" style="margin-top:10px">Depths for heat and pressure and for melting assume the crust gets about {GRADIENT_C_PER_KM} °C hotter for every kilometer down. Real places can be much hotter or cooler, for example near magma or where a cold plate sinks.</p>
     </section>
 
-    <section class="section prose" aria-labelledby="worked" style="padding-top:0">
+    <section class="section prose" aria-labelledby="worked">
       <h2 id="worked">Worked example: how deep, how squeezed, how long?</h2>
       <p>Gneiss is a high-grade metamorphic rock. It forms at about {fmtRange(high.temp, ' °C')}. How deep is that, how hard is the rock squeezed, and how long does it take to come back up?</p>
       <p><strong>How deep?</strong> In much of the crust the temperature rises about {GRADIENT_C_PER_KM} °C for every kilometer down. To reach {ex.temp} °C:</p>
@@ -171,9 +169,8 @@ const app = {
     </section>
 
     <section class="section" aria-labelledby="activity">
-      <div class="featured">
+      <div class="classroom-block">
         <div>
-          <span class="eyebrow">For the classroom</span>
           <h2 id="activity">Rock cycle journey activity</h2>
           <p>A one-page printable worksheet for grades 6–10, about 15 minutes: students follow a granite through six processes in the builder, record each rock, where it forms and how hot it gets, and answer six questions about energy, depth and shortcuts.</p>
           <div class="page-actions">

@@ -2,6 +2,7 @@
 // The interactive Water Cycle Explorer. The server draws the scene with the droplet in the ocean, the ways out,
 // the "where is Earth's water?" bars and table, all with the controls disabled; ./explorer.ts switches them on
 // and runs the journey, the conditions, the zoom bars and Challenge mode.
+import '../../styles/tool.css';
 import './water.css';
 import {
   DEFAULT_STATE, DEFAULT_CONDITIONS, STOPS, PROCESSES, RESERVOIRS, CLIMATES, CLIMATE_NAMES, UNITS, UNIT_NAMES, SEED_RANGE, VIEW, CHALLENGE,
@@ -16,8 +17,8 @@ const icon = (driver: string | null) => driver === 'sun'
   ? '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="3.4" fill="currentColor"/><path d="M8 .8v2.4M8 12.8v2.4M.8 8h2.4M12.8 8h2.4M2.9 2.9l1.7 1.7M11.4 11.4l1.7 1.7M2.9 13.1l1.7-1.7M11.4 4.6l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
   : '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5v10M3.8 8 8 12.4 12.2 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 ---
-<section class="wc-explorer" id="explorer" data-water data-mode="explore" data-view="journey" aria-label="Water Cycle Explorer">
-  <div class="wc-top">
+<section class="tool wc-explorer" id="explorer" data-water data-mode="explore" data-view="journey" aria-label="Water Cycle Explorer">
+  <div class="tool-bar">
     <div class="mode-switch" role="group" aria-label="Mode">
       <button type="button" data-mode-btn="explore" aria-pressed="true" disabled>Explore</button>
       <button type="button" data-mode-btn="challenge" aria-pressed="false" disabled>Challenge</button>
@@ -28,8 +29,8 @@ const icon = (driver: string | null) => driver === 'sun'
     </div>
     <button type="button" class="btn small" data-copy-link disabled>Copy share link</button>
   </div>
-  <div class="note wc-note" data-note hidden></div>
-  <noscript><p class="note wc-note">The explorer needs JavaScript to move the droplet. Below are the water cycle diagram, how much water each reservoir holds, and a table of every path a droplet can take in this model.</p></noscript>
+  <div class="note" data-note hidden></div>
+  <noscript><p class="note">The explorer needs JavaScript to move the droplet. Below are the water cycle diagram, how much water each reservoir holds, and a table of every path a droplet can take in this model.</p></noscript>
 
   <div class="wc-grid" data-stage-grid>
     <div class="wc-stage">
@@ -46,10 +47,10 @@ const icon = (driver: string | null) => driver === 'sun'
     </div>
 
     <div class="wc-side" data-explore-side>
-      <div class="wc-panel wc-now" aria-labelledby="wc-now-title">
+      <div class="tool-panel wc-now" aria-labelledby="wc-now-title">
         <h3 id="wc-now-title">Where next?</h3>
         <p class="wc-here-text" data-here>The droplet is in <b>{placeName(at)}</b>. Water typically stays there <b>{stayText(at)}</b>.</p>
-        <p class="wc-hint" data-hint>Choose a way out for the droplet, or press <b>Let chance decide</b>. The time adds up as it travels.</p>
+        <p class="tool-hint" data-hint>Choose a way out for the droplet, or press <b>Let chance decide</b>. The time adds up as it travels.</p>
         <div class="wc-exit-list" data-exits role="group" aria-label="Ways out">
           {options.map(e => (
             <button type="button" class={`wc-exit-btn wc-${driverOf(e)}`} data-go={e.to} disabled>
@@ -70,10 +71,10 @@ const icon = (driver: string | null) => driver === 'sun'
         </div>
       </div>
 
-      <div class="wc-panel wc-conditions" aria-labelledby="wc-cond-title">
+      <div class="tool-panel wc-conditions" aria-labelledby="wc-cond-title">
         <h3 id="wc-cond-title">Change the conditions</h3>
-        <div class="wc-group" role="group" aria-labelledby="wc-climate-label">
-          <span class="wc-group-label" id="wc-climate-label">Climate</span>
+        <div class="tool-group" role="group" aria-labelledby="wc-climate-label">
+          <span class="tool-label" id="wc-climate-label">Climate</span>
           <div class="mode-switch">
             {CLIMATES.map(c => <button type="button" data-climate={c} aria-pressed={String(c === st.climate)} disabled>{CLIMATE_NAMES[c]}</button>)}
           </div>
@@ -92,17 +93,17 @@ const icon = (driver: string | null) => driver === 'sun'
         <span>Question <strong data-q-num>1</strong> of {CHALLENGE.length}</span>
         <span>Score <strong data-q-score>0</strong></span>
       </div>
-      <div class="wc-panel wc-q" data-q tabindex="-1">
+      <div class="tool-panel wc-q" data-q tabindex="-1">
         <p class="wc-q-prompt" data-q-prompt></p>
         <p class="wc-q-status" data-q-status hidden></p>
         <div class="wc-choices" role="group" aria-label="Answer choices" data-q-choices></div>
-        <div class="wc-feedback" data-q-feedback hidden tabindex="-1"></div>
+        <div class="tool-feedback" data-q-feedback hidden tabindex="-1"></div>
         <div class="page-actions wc-q-actions">
           <button type="button" class="btn primary" data-q-next hidden>Next question</button>
         </div>
       </div>
-      <div class="wc-panel wc-done" data-q-done hidden tabindex="-1">
-        <p class="wc-done-score" data-q-final></p>
+      <div class="tool-panel wc-done" data-q-done hidden tabindex="-1">
+        <p class="tool-score" data-q-final></p>
         <p data-q-message></p>
         <div class="page-actions">
           <button type="button" class="btn primary" data-q-restart>Try again</button>
@@ -111,7 +112,7 @@ const icon = (driver: string | null) => driver === 'sun'
       </div>
     </div>
 
-    <div class="wc-panel wc-log-panel" data-log-panel>
+    <div class="tool-panel wc-log-panel" data-log-panel>
       <div class="wc-log-head">
         <h3>Journey log</h3>
         <label class="wc-start"><span>Start in</span>
@@ -124,7 +125,7 @@ const icon = (driver: string | null) => driver === 'sun'
           <button type="button" class="btn small" data-restart disabled>Start again</button>
         </div>
       </div>
-      <p class="wc-total" data-total>Moves: <b>0</b> · Total time: <b>0 years</b></p>
+      <p class="wc-total" data-total>Moves: <b>0</b>. Total time: <b>0 years</b>.</p>
       <table class="wc-log">
         <thead><tr><th scope="col">Move</th><th scope="col">Place it left</th><th scope="col">How it moved</th><th scope="col">Typical time there</th><th scope="col">Total so far</th></tr></thead>
         <tbody data-log><tr class="wc-log-empty"><td colspan="5">No moves yet. The droplet is waiting in {placeName(at)}.</td></tr></tbody>
@@ -137,15 +138,15 @@ const icon = (driver: string | null) => driver === 'sun'
     <div class="wc-where-head">
       <h3>Where is Earth’s water?</h3>
       <div class="wc-where-controls">
-        <div class="wc-group" role="group" aria-labelledby="wc-water-label">
-          <span class="wc-group-label" id="wc-water-label">Show</span>
+        <div class="tool-group" role="group" aria-labelledby="wc-water-label">
+          <span class="tool-label" id="wc-water-label">Show</span>
           <div class="mode-switch">
             <button type="button" data-water-kind="all" aria-pressed="true" disabled>All water</button>
             <button type="button" data-water-kind="fresh" aria-pressed="false" disabled>Fresh water only</button>
           </div>
         </div>
-        <div class="wc-group" role="group" aria-labelledby="wc-unit-label">
-          <span class="wc-group-label" id="wc-unit-label">Units</span>
+        <div class="tool-group" role="group" aria-labelledby="wc-unit-label">
+          <span class="tool-label" id="wc-unit-label">Units</span>
           <div class="mode-switch">
             {UNITS.map(u => <button type="button" data-unit={u} aria-pressed={String(u === st.unit)} disabled>{UNIT_NAMES[u]}</button>)}
           </div>
@@ -153,7 +154,7 @@ const icon = (driver: string | null) => driver === 'sun'
       </div>
     </div>
     <div class="wc-bars" data-where set:html={whereHtml(st.water, st.unit)} />
-    <div class="table-wrap wc-table">
+    <div class="table-wrap wc-table" tabindex="0" role="group" aria-label="Table">
       <table>
         <thead><tr><th scope="col">Reservoir</th><th scope="col">Volume (km³)</th><th scope="col">Share of all water</th><th scope="col">Share of fresh water</th><th scope="col">Typical time there</th></tr></thead>
         <tbody>

@@ -2,6 +2,8 @@
 import Layout from '../../../layouts/Layout.astro';
 import PlateExplorer from '../../../components/plates/PlateExplorer.astro';
 import CrossSection from '../../../components/plates/CrossSection.astro';
+import LabBand from '../../../components/LabBand.astro';
+import LabAbout from '../../../components/LabAbout.astro';
 import ClassroomShare from '../../../components/ClassroomShare.astro';
 import NextLabs from '../../../components/NextLabs.astro';
 import LinkSnippet from '../../../components/LinkSnippet.astro';
@@ -53,18 +55,14 @@ const app = {
 };
 ---
 <Layout title={title} description={description} section="Plate Tectonics" crumbs={[['Plate Tectonics Explorer']]}>
-  <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Virtual lab · Plate tectonics</span>
-      <h1>Plate Tectonics Explorer: interactive simulation</h1>
-      <p class="lede">In this interactive plate tectonics simulation, you pick a plate boundary and run time forward. Watch plates pull apart, collide or grind past each other, and see where trenches, mountains, volcanoes and earthquakes appear.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/plate-tectonics/activity/">Printable plate boundaries worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
+  <LabBand slug="plate-tectonics" title="Plate Tectonics Explorer: interactive simulation" worksheet="plate boundaries" url={url} />
+  <div class="lab-stage" data-unit="plate-tectonics">
     <PlateExplorer />
+  </div>
+  <div class="wrap" data-unit="plate-tectonics">
+    <LabAbout slug="plate-tectonics" kind="Virtual lab: plate tectonics">
+      <p class="lede">In this interactive plate tectonics simulation, you pick a plate boundary and run time forward. Watch plates pull apart, collide or grind past each other, and see where trenches, mountains, volcanoes and earthquakes appear.</p>
+    </LabAbout>
 
     <NextLabs items={[
       { href: '/tools/plate-map/', name: 'Plate Boundaries Map', text: 'See where each kind of boundary is on Earth, with well-known earthquakes and volcanoes.' },
@@ -78,7 +76,7 @@ const app = {
     </section>
 
     {groups.map(({ type, keys }, i) => (
-      <section class="section pt-type" aria-labelledby={`type-${type}`} style="padding-top:0">
+      <section class="section pt-type" aria-labelledby={`type-${type}`}>
         <div class="prose">
           <h3 id={`type-${type}`}>{i + 1}. {type === 'divergent' ? 'Divergent boundaries: plates move apart' : type === 'convergent' ? 'Convergent boundaries: plates move together' : 'Transform boundaries: plates slide past each other'}</h3>
           {type === 'divergent' && <p>Where plates pull apart, hot mantle rock rises into the gap. As it rises the pressure on it drops, so some of it melts. The magma cools into new crust. Under the ocean this builds a <strong>mid-ocean ridge</strong>, a mountain chain longer than any on land, with new seafloor moving away on both sides. When a continent pulls apart, it first sags into a <strong>rift valley</strong>; if rifting goes on long enough, the sea floods in and a new ocean is born.</p>}
@@ -96,7 +94,7 @@ const app = {
       </section>
     ))}
 
-    <section class="section prose" aria-labelledby="crust" style="padding-top:0">
+    <section class="section prose" aria-labelledby="crust">
       <h2 id="crust">Where is crust created, destroyed or neither?</h2>
       <p>Crust is neither created nor destroyed at a <strong>transform boundary</strong>. It is created at divergent boundaries and destroyed at subduction zones, which are convergent boundaries. Run each boundary in the explorer to see why.</p>
       <ul>
@@ -105,10 +103,10 @@ const app = {
       <p>Over the whole planet, the new seafloor made at ridges is balanced by old seafloor sinking at trenches, so Earth stays the same size.</p>
     </section>
 
-    <section class="section" aria-labelledby="compare" style="padding-top:0">
+    <section class="section" aria-labelledby="compare">
       <h2 id="compare">Plate boundaries compared</h2>
       <div class="pt-compare">
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="group" aria-label="Table">
           <table>
             <thead><tr><th scope="col">Boundary</th><th scope="col">Plates move</th><th scope="col">Landforms</th><th scope="col">Deepest earthquakes</th><th scope="col">Volcanoes</th><th scope="col">Example</th></tr></thead>
             <tbody>
@@ -129,7 +127,7 @@ const app = {
       <p class="muted" style="margin-top:10px">Earthquake depths: shallow is less than 70 km, intermediate 70–300 km and deep 300–700 km.</p>
     </section>
 
-    <section class="section prose" aria-labelledby="worked" style="padding-top:0">
+    <section class="section prose" aria-labelledby="worked">
       <h2 id="worked">Worked example: how far, and how old?</h2>
       <p>Plate speeds are tiny in a year but huge over geologic time. One centimeter a year for a million years is 1,000,000 cm, which is 10 km. So:</p>
       <p class="formula">distance (km) = speed (cm per year) × time (million years) × 10</p>
@@ -152,7 +150,7 @@ const app = {
       <p>New seafloor is made at ridges and destroyed at trenches, so it never gets very old: almost all of it is younger than about 200 million years. Continental crust is too light to sink, so it survives far longer, and some continental rocks are billions of years old.</p>
     </section>
 
-    <section class="section prose" aria-labelledby="mistakes" style="padding-top:0">
+    <section class="section prose" aria-labelledby="mistakes">
       <h2 id="mistakes">Common misconceptions</h2>
       <ul>
         <li><strong>“The plates float on liquid magma.”</strong> They don’t. The mantle under the plates is almost all solid rock. Magma forms only in small pockets where rock partly melts, mostly at ridges, rifts and above sinking slabs.</li>
@@ -166,9 +164,8 @@ const app = {
     </section>
 
     <section class="section" aria-labelledby="activity">
-      <div class="featured">
+      <div class="classroom-block">
         <div>
-          <span class="eyebrow">For the classroom</span>
           <h2 id="activity">Plate boundaries activity</h2>
           <p>A one-page printable worksheet for grades 6–10, about 15 minutes: students compare six boundaries in the explorer, record landforms, earthquake depths and volcanoes, then answer six questions, including plate-speed and seafloor-age calculations.</p>
           <div class="page-actions">

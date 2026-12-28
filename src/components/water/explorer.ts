@@ -103,7 +103,7 @@ export function initWater(root: HTMLElement) {
     else body.innerHTML = log.map(r => `<tr><td data-label="Move">${r.step}</td><td data-label="Place it left">${STOP[r.from].name}</td><td data-label="How it moved">${moveName(r.edge)}</td><td data-label="Typical time there">${stayText(r.from)}</td><td data-label="Total so far">${formatDuration(r.total)}</td></tr>`).join('')
       + `<tr class="wc-log-now"><td data-label="Move">Now</td><td colspan="4">In ${placeName(at)}${full ? `. That’s the longest journey this log keeps (${MAX_STEPS} moves).` : ''}</td></tr>`;
     const moves = state.path.length - 1, years = journeyYears(state.path);
-    $('[data-total]').innerHTML = `Moves: <b>${moves}</b> · Total time: <b>${moves ? `about ${formatDuration(years)}` : '0 years'}</b>`;
+    $('[data-total]').innerHTML = `Moves: <b>${moves}</b>. Total time: <b>${moves ? `about ${formatDuration(years)}` : '0 years'}</b>.`;
     $<HTMLButtonElement>('[data-undo]').disabled = moves === 0;
     $<HTMLButtonElement>('[data-restart]').disabled = moves === 0;
     startSelect.value = state.path[0];
@@ -309,7 +309,7 @@ export function initWater(root: HTMLElement) {
 
   function taskStatus() {
     const t = quiz.task!, r = taskResult(t, quiz.path);
-    qStatus.textContent = `Moves: ${r.steps} of ${t.maxSteps}${t.maxYears !== undefined ? ` · Travel time: ${r.steps ? `about ${formatDuration(r.years)}` : '0'} (must stay under ${t.maxYears} year)` : ''} · Now in ${placeName(quiz.path.at(-1)!)}`;
+    qStatus.textContent = `Moves: ${r.steps} of ${t.maxSteps}${t.maxYears !== undefined ? `. Travel time: ${r.steps ? `about ${formatDuration(r.years)}` : '0'} (must stay under ${t.maxYears} year)` : ''}. Now in ${placeName(quiz.path.at(-1)!)}.`;
     return r;
   }
   function renderTask() {
@@ -356,7 +356,7 @@ export function initWater(root: HTMLElement) {
     scene.setAttribute('aria-label', 'Water cycle diagram with the processes named.');
     const choices = (q as { choices: { value: string | number; label: string }[] }).choices;
     qChoices.replaceChildren(...choices.map(choice => {
-      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn wc-choice', textContent: choice.label });
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn tool-answer', textContent: choice.label });
       b.dataset.choice = String(choice.value);
       b.addEventListener('click', () => answer(String(choice.value)));
       return b;
@@ -367,7 +367,7 @@ export function initWater(root: HTMLElement) {
     quiz.answered = true;
     const q = CHALLENGE[quiz.index] as { answer: string | number; choices: { value: string | number; label: string }[] };
     const right = value === String(q.answer);
-    for (const b of qChoices.querySelectorAll<HTMLButtonElement>('.wc-choice')) {
+    for (const b of qChoices.querySelectorAll<HTMLButtonElement>('.tool-answer')) {
       b.disabled = true;
       b.classList.toggle('right', b.dataset.choice === String(q.answer));
       b.classList.toggle('wrong', b.dataset.choice === value && !right);
@@ -377,7 +377,7 @@ export function initWater(root: HTMLElement) {
   function finishQuestion(right: boolean, detail: string) {
     if (right) quiz.score++;
     $('[data-q-score]').textContent = String(quiz.score);
-    qFeedback.className = `wc-feedback ${right ? 'good' : 'miss'}`;
+    qFeedback.className = `tool-feedback ${right ? 'good' : 'miss'}`;
     qFeedback.textContent = `${right ? 'Correct!' : 'Not quite.'} ${detail} ${CHALLENGE[quiz.index].explain}`.replace(/\s+/g, ' ');
     qFeedback.hidden = false;
     qNext.textContent = quiz.index === CHALLENGE.length - 1 ? 'See my score' : 'Next question';

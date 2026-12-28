@@ -214,7 +214,7 @@ export function initRock(root: HTMLElement) {
         qShow.hidden = false;
       } else qShow.hidden = true;
       qChoices.replaceChildren(...q.choices!.map(choice => {
-        const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn rk-choice', textContent: choiceLabel(q, choice) });
+        const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn tool-answer', textContent: choiceLabel(q, choice) });
         b.dataset.choice = choice;
         b.addEventListener('click', () => answerChoice(choice));
         return b;
@@ -232,7 +232,7 @@ export function initRock(root: HTMLElement) {
     quiz.answered = true;
     if (right) quiz.score++;
     $('[data-q-score]').textContent = String(quiz.score);
-    qFeedback.className = `rk-feedback ${right ? 'good' : 'miss'}`;
+    qFeedback.className = `tool-feedback ${right ? 'good' : 'miss'}`;
     qFeedback.textContent = text;
     qFeedback.hidden = false;
     qSkip.hidden = true;
@@ -243,7 +243,7 @@ export function initRock(root: HTMLElement) {
   function answerChoice(choice: string) {
     if (quiz.answered) return;
     const q = CHALLENGE[quiz.index], right = choice === q.answer;
-    for (const b of $$<HTMLButtonElement>('.rk-choice')) {
+    for (const b of $$<HTMLButtonElement>('.tool-answer')) {
       b.disabled = true;
       b.classList.toggle('right', b.dataset.choice === q.answer);
       b.classList.toggle('wrong', b.dataset.choice === choice && !right);
@@ -289,7 +289,7 @@ export function initRock(root: HTMLElement) {
       showQuestion();
       const q = CHALLENGE[quiz.index];
       announce(`Question ${quiz.index + 1} of ${CHALLENGE.length}. ${q.prompt}`);
-      (q.kind === 'build' ? $<HTMLButtonElement>('[data-q-prompt]') : $<HTMLButtonElement>('.rk-choice')).focus?.();
+      (q.kind === 'build' ? $<HTMLButtonElement>('[data-q-prompt]') : $<HTMLButtonElement>('.tool-answer')).focus?.();
       if (q.kind === 'build') qBox.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
       return;
     }

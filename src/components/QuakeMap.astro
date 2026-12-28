@@ -2,6 +2,7 @@
 // The fictional region used by the finder, worksheets and diagrams: 600 × 400 km, 1 SVG unit = 1 km,
 // measured from the north-west corner (x east, y south). Slot "under" draws below the stations
 // (circles), the default slot above them (markers).
+import '../styles/epicenter.css';
 import { REGION, STATIONS, TOWNS, COAST } from '../lib/seismology.mjs';
 
 interface Props {
@@ -55,7 +56,7 @@ const anchor: Record<string, 'start' | 'end'> = { bayview: 'end' };
       <rect width="50" height="7" /><rect class="alt" x="50" width="50" height="7" />
       <text x="0" y="-5">0</text><text x="50" y="-5" text-anchor="middle">50</text><text x="100" y="-5" text-anchor="middle">100 km</text>
     </g>
-    {TOWNS.map(town => <g class="town"><circle cx={town.x} cy={town.y} r="4" /><text x={town.x + 8} y={town.y + 4}>{town.name}</text></g>)}
+    {TOWNS.map(town => <g class="town"><circle cx={town.x} cy={town.y} r="4" /><text x={town.x + (town.east === false ? -8 : 8)} y={town.y + 4} text-anchor={town.east === false ? 'end' : null}>{town.name}</text></g>)}
   </g>
   <slot name="under" />
   <g class="stations">

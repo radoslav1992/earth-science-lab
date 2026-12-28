@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import RiverSandbox from '../../../components/river/RiverSandbox.astro';
+import LabBand from '../../../components/LabBand.astro';
+import LabAbout from '../../../components/LabAbout.astro';
 import ClassroomShare from '../../../components/ClassroomShare.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import Faq from '../../../components/Faq.astro';
@@ -60,18 +62,14 @@ const appData = {
 };
 ---
 <Layout title={title} description={description} section="River Erosion" crumbs={[['River Erosion Sandbox']]}>
-  <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Virtual lab · Rivers and erosion</span>
-      <h1>River Erosion Sandbox</h1>
-      <p class="lede">Tilt a virtual stream table, turn up the water and choose the sediment. Watch the river cut its channel, carry sand downstream and drop it on bends and in a delta, then read why on the Hjulström diagram.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/river-erosion/activity/">Printable erosion worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
+  <LabBand slug="river-erosion" title="River Erosion Sandbox" worksheet="erosion" url={url} />
+  <div class="lab-stage" data-unit="river-erosion">
     <RiverSandbox />
+  </div>
+  <div class="wrap" data-unit="river-erosion">
+    <LabAbout slug="river-erosion" kind="Virtual lab: rivers and erosion">
+      <p class="lede">Tilt a virtual stream table, turn up the water and choose the sediment. Watch the river cut its channel, carry sand downstream and drop it on bends and in a delta, then read why on the Hjulström diagram.</p>
+    </LabAbout>
 
     <section class="section prose" aria-labelledby="processes">
       <h2 id="processes">How a river erodes, carries and drops sediment</h2>
@@ -83,7 +81,7 @@ const appData = {
       </ol>
     </section>
 
-    <section class="section" aria-labelledby="hjulstrom" style="padding-top:0">
+    <section class="section" aria-labelledby="hjulstrom">
       <div class="worked">
         <div class="prose">
           <h2 id="hjulstrom">Reading the Hjulström diagram</h2>
@@ -101,7 +99,7 @@ const appData = {
         </figure>
       </div>
       <div class="rv-compare" style="margin-top:22px">
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="group" aria-label="Table">
           <table>
             <caption class="visually-hidden">Approximate erosion and settling speeds for the sandbox’s five sediments</caption>
             <thead><tr><th scope="col">Sediment</th><th scope="col">Typical grain size</th><th scope="col">Picked up above about</th><th scope="col">Settles below about</th><th scope="col">What it is like</th></tr></thead>
@@ -122,13 +120,13 @@ const appData = {
       </div>
     </section>
 
-    <section class="section prose" aria-labelledby="slope" style="padding-top:0">
+    <section class="section prose" aria-labelledby="slope">
       <h2 id="slope">Why slope and water flow matter</h2>
       <p>Water runs faster down a steeper slope, and a bigger flow runs faster too, because deeper water is held back less by the bed. Engineers work out river speeds with Manning’s equation, and the sandbox uses it for a channel {CHANNEL_WIDTH} cm wide. In this tray, doubling the water flow makes the water about {pct(doubleFlow)}% faster, and doubling the slope makes it about {pct(doubleSlope)}% faster. Faster water erodes more and can carry more, so steep mountain streams cut deep valleys while slow lowland rivers drop sediment on their floodplains.</p>
       <p>Rivers also change their own slopes. A river that carries away more than it receives cuts down, and its slope gets gentler, until the water is just too slow to pick up more grains. Rivers can’t cut much below the level of the sea they flow into, which geologists call their <strong>base level</strong>. A river that is given more sediment than it can carry does the opposite: it drops the extra and builds up, steepening its slope, the way an alluvial fan grows where a mountain stream reaches flat ground. Try both in the sandbox: clear water on a steep slope, then lots of sediment fed in on a gentle one.</p>
     </section>
 
-    <section class="section" aria-labelledby="worked" style="padding-top:0">
+    <section class="section" aria-labelledby="worked">
       <h2 id="worked">Worked example: the sandbox’s opening setup</h2>
       <div class="worked">
         <div class="prose">
@@ -164,9 +162,8 @@ const appData = {
     </section>
 
     <section class="section" aria-labelledby="activity">
-      <div class="featured">
+      <div class="classroom-block">
         <div>
-          <span class="eyebrow">For the classroom</span>
           <h2 id="activity">Erosion and deposition activity</h2>
           <p>A one-page printable worksheet for grades 6–10, about 15 minutes: students run four stream-table setups, record the water speed, the sediment eroded, the deepest cut and the delta length, then answer six questions, including two that read the Hjulström diagram. It connects to NGSS MS-ESS2-2 and HS-ESS2-5, and works as a measuring-erosion lesson (4-ESS2-1) with younger students.</p>
           <div class="page-actions">

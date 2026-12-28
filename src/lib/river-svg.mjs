@@ -16,7 +16,7 @@ function mix(a, b, t) {
   const [x, y] = [p(a), p(b)], f = clamp(t, 0, 1);
   return '#' + x.map((v, k) => Math.round(v + (y[k] - v) * f).toString(16).padStart(2, '0')).join('');
 }
-const SAND = '#e6d2a6', SHALLOW = '#c4e1e2', DEEP = '#6aa6b4', WATER = '#3d8fb8';
+const SAND = '#f3df8a', SHALLOW = '#c3e0f1', DEEP = '#5fa4cf', WATER = '#2e7fb8', MUD = '#a08a6c';
 const waterAt = depth => mix(SHALLOW, DEEP, depth / TRAY.seaDepth);
 
 // ---------- Plan view: the tray from above ----------
@@ -95,7 +95,7 @@ export function planInner(run, t, { labels = true } = {}) {
   // carries a lot of sediment for its size (fine grains stay up and cloud the water).
   const carried = snap.load[SHORE_NODE] / ((run.settings.flow * 1000) / 60);
   const muddy = clamp(carried / 0.01, 0, 1);
-  const water = mix(WATER, run.grain.color, 0.65 * muddy);
+  const water = mix(WATER, MUD, 0.65 * muddy);
   const mouth = Math.max(TRAY.shore, m.newShore);
   const line = [];
   for (let x = 0; x <= mouth; x += 2) line.push(PX(x, centerY(x)));
@@ -108,7 +108,7 @@ export function planInner(run, t, { labels = true } = {}) {
   const outRate = snap.load[NODES - 1];
   if (outRate > 0.01) {
     const mud = clamp(outRate / 0.6, 0.15, 0.6);
-    out.push(`<rect class="rv-mud" x="${r1(PX(mouth, 0)[0])}" y="${PLAN.oy}" width="${r1((L - mouth) * PLAN.px)}" height="${W * PLAN.px}" fill="${run.grain.color}" fill-opacity="${r1(mud * 100) / 100}"/>`);
+    out.push(`<rect class="rv-mud" x="${r1(PX(mouth, 0)[0])}" y="${PLAN.oy}" width="${r1((L - mouth) * PLAN.px)}" height="${W * PLAN.px}" fill="${MUD}" fill-opacity="${r1(mud * 100) / 100}"/>`);
   }
   // Inlet hose and drain.
   const [ix, iy] = PX(0, W / 2);

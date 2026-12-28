@@ -22,7 +22,7 @@ const STORAGE_KEY = 'contourSculpt';
 const BRUSH_TOOLS = ['raise', 'lower', 'smooth', 'flatten'];
 const LAYERS = ['water', 'under', 'lines', 'river', 'labels', 'over'] as const;
 const KEY_STEP = 125; // meters per arrow-key press (Shift: 25 m)
-const SKY = '#e8eff0';
+const SKY = '#eaf3f9';
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const km = (m: number) => `${(m / 1000).toFixed(1)} km`;
@@ -80,7 +80,7 @@ function drawOblique(ctx: CanvasRenderingContext2D, t: Terrain, sea: number, sha
   for (let i = 0; i < NX; i++) ctx.lineTo(sx(i), sy(NY - 1, z((NY - 1) * NX + i)));
   ctx.lineTo(sx(NX - 1), sy(NY - 1, floor));
   ctx.closePath();
-  ctx.fillStyle = '#8d6a4c';
+  ctx.fillStyle = '#6b4e2e';
   ctx.fill();
   return lift / (cw / CELL);
 }
@@ -451,7 +451,7 @@ export function initContour(root: HTMLElement) {
     qChoices.replaceChildren(...c.choices.map((choice, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'cm-choice';
+      b.className = c.kind === 'match' || c.kind === 'profile' ? 'cm-choice' : 'btn tool-answer';
       b.dataset.choice = String(i);
       if (c.kind === 'match') {
         b.append(thumbnail(choice.preset), Object.assign(document.createElement('span'), { textContent: `Landscape ${i + 1}` }));

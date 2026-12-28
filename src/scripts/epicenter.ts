@@ -200,7 +200,7 @@ export function initFinder(root: HTMLElement) {
     card.querySelector('[data-amplitude]')!.textContent = fmtAmp(r.amplitude);
     const readout = card.querySelector<HTMLElement>('[data-explore-readout]')!;
     readout.hidden = !explore;
-    if (explore) readout.innerHTML = `P <b>${r.p.toFixed(1)} s</b> · S <b>${r.s.toFixed(1)} s</b> · S–P lag <b>${r.lag.toFixed(1)} s</b> → <b>${Math.round(r.distance)} km</b>`;
+    if (explore) readout.innerHTML = `P <b>${r.p.toFixed(1)} s</b>, S <b>${r.s.toFixed(1)} s</b>, S–P lag <b>${r.lag.toFixed(1)} s</b>: <b>${Math.round(r.distance)} km</b>`;
     card.querySelector<HTMLElement>('[data-student-fields]')!.hidden = explore;
   }
 

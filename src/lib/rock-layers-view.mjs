@@ -225,13 +225,13 @@ function placeLabels(section, polys, lines) {
 // ---------- Cross-section drawing ----------
 /** Texture marks for each rock type, drawn in a 28 × 28 tile over its base color. */
 const TEXTURES = {
-  sandstone: ['#ead49f', '<g fill="#b59a5b"><circle cx="4" cy="5" r="1.1"/><circle cx="15" cy="3" r="1"/><circle cx="24" cy="8" r="1.1"/><circle cx="9" cy="13" r="1"/><circle cx="20" cy="16" r="1.1"/><circle cx="3" cy="21" r="1"/><circle cx="13" cy="24" r="1.1"/><circle cx="25" cy="23" r="1"/></g>'],
-  shale: ['#b9b3a6', '<g stroke="#817a6d" stroke-width="1.1" stroke-linecap="round"><path d="M2 5h9M17 5h8M8 12h10M22 12h4M1 19h7M13 19h11M5 26h9M19 26h7"/></g>'],
-  limestone: ['#d3dccd', '<g stroke="#8c9a86" stroke-width="1" fill="none"><path d="M0 7h28M0 21h28M0 14h28M0 28h28M7 0v7M21 0v7M14 7v7M7 14v7M21 14v7M14 21v7"/></g>'],
-  conglomerate: ['#dcc9a6', '<g fill="#f0e4c8" stroke="#8f7a52" stroke-width="1"><ellipse cx="7" cy="7" rx="4.2" ry="3"/><ellipse cx="20" cy="11" rx="3.2" ry="2.4"/><ellipse cx="11" cy="20" rx="3.6" ry="2.6"/><ellipse cx="23" cy="23" rx="2.6" ry="2"/></g>'],
-  tuff: ['#efe6ef', '<g stroke="#9a86a3" stroke-width="1.1" fill="none" stroke-linecap="round"><path d="M3 4l2 3 2-3M16 9l2 3 2-3M8 17l2 3 2-3M21 21l2 3 2-3"/></g>'],
-  basalt: ['#4d4a48', '<g fill="#8b8782"><circle cx="5" cy="6" r="1.2"/><circle cx="18" cy="4" r="1"/><circle cx="11" cy="15" r="1.2"/><circle cx="24" cy="18" r="1"/><circle cx="6" cy="24" r="1"/></g>'],
-  granite: ['#edc3b3', '<g stroke="#8a5a52" stroke-width="1.3" stroke-linecap="round"><path d="M3 5h4M5 3v4M17 8h4M19 6v4M9 17h4M11 15v4M22 22h4M24 20v4"/></g><g fill="#fff6ef"><circle cx="12" cy="6" r="1.4"/><circle cx="24" cy="13" r="1.3"/><circle cx="4" cy="16" r="1.3"/><circle cx="16" cy="25" r="1.4"/></g>'],
+  sandstone: ['#ffe619', '<g fill="#1a1a1a"><circle cx="4" cy="5" r="1.1"/><circle cx="15" cy="3" r="1"/><circle cx="24" cy="8" r="1.1"/><circle cx="9" cy="13" r="1"/><circle cx="20" cy="16" r="1.1"/><circle cx="3" cy="21" r="1"/><circle cx="13" cy="24" r="1.1"/><circle cx="25" cy="23" r="1"/></g>'],
+  shale: ['#c9c9c9', '<g stroke="#4d4d4d" stroke-width="1.1" stroke-linecap="round"><path d="M2 5h9M17 5h8M8 12h10M22 12h4M1 19h7M13 19h11M5 26h9M19 26h7"/></g>'],
+  limestone: ['#7cc4d3', '<g stroke="#0b6273" stroke-width="1" fill="none"><path d="M0 7h28M0 21h28M0 14h28M0 28h28M7 0v7M21 0v7M14 7v7M7 14v7M21 14v7M14 21v7"/></g>'],
+  conglomerate: ['#fd9a52', '<g fill="#ffe3cc" stroke="#1a1a1a" stroke-width="1"><ellipse cx="7" cy="7" rx="4.2" ry="3"/><ellipse cx="20" cy="11" rx="3.2" ry="2.4"/><ellipse cx="11" cy="20" rx="3.6" ry="2.6"/><ellipse cx="23" cy="23" rx="2.6" ry="2"/></g>'],
+  tuff: ['#e3c5e8', '<g stroke="#812b92" stroke-width="1.1" fill="none" stroke-linecap="round"><path d="M3 4l2 3 2-3M16 9l2 3 2-3M8 17l2 3 2-3M21 21l2 3 2-3"/></g>'],
+  basalt: ['#4d4d4d', '<g fill="#a8a8a8"><circle cx="5" cy="6" r="1.2"/><circle cx="18" cy="4" r="1"/><circle cx="11" cy="15" r="1.2"/><circle cx="24" cy="18" r="1"/><circle cx="6" cy="24" r="1"/></g>'],
+  granite: ['#f46a55', '<g stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"><path d="M3 5h4M5 3v4M17 8h4M19 6v4M9 17h4M11 15v4M22 22h4M24 20v4"/></g><g fill="#fff"><circle cx="12" cy="6" r="1.4"/><circle cx="24" cy="13" r="1.3"/><circle cx="4" cy="16" r="1.3"/><circle cx="16" cy="25" r="1.4"/></g>'],
 };
 const path = (pts, close, y) => `M${pts.map(([px, py]) => `${round(px)} ${round(y(py))}`).join('L')}${close ? 'Z' : ''}`;
 
@@ -336,7 +336,7 @@ export const eventTitle = ev => (ev.kind === 'tilt' ? eventName(ev) : `${eventNa
 export function poolHtml(section, order = [], { disabled = false } = {}) {
   const waiting = shuffledEvents(section).filter(id => !order.includes(id)).map(id => section.events.find(ev => ev.id === id));
   if (!waiting.length) return '<p class="rl-pool-done">Every event is placed. Use the arrows to change the order, then check it.</p>';
-  return waiting.map(ev => `<button type="button" class="rl-chip" data-add="${ev.id}" aria-label="Place ${eventTitle(ev)} next"${disabled ? ' disabled' : ''}>${letter(ev)}<span>${eventName(ev)}</span></button>`).join('');
+  return waiting.map(ev => `<button type="button" class="chip rl-chip" data-add="${ev.id}" aria-label="Place ${eventTitle(ev)} next"${disabled ? ' disabled' : ''}>${letter(ev)}<span>${eventName(ev)}</span></button>`).join('');
 }
 /** The student's order so far, oldest first, each with move and remove buttons. */
 export function orderHtml(section, order = [], { locked = false } = {}) {
@@ -374,7 +374,7 @@ export function samplesHtml(section, { disabled = false } = {}) {
 /** The bracketing question's answer buttons. */
 export function bracketHtml(section, { disabled = false } = {}) {
   const q = bracketQuestion(section);
-  return bracketOrder(section).map(id => `<button type="button" class="btn rl-choice" data-bracket-choice="${id}"${disabled ? ' disabled' : ''}>${q.choices[id]}</button>`).join('');
+  return bracketOrder(section).map(id => `<button type="button" class="btn tool-answer" data-bracket-choice="${id}"${disabled ? ' disabled' : ''}>${q.choices[id]}</button>`).join('');
 }
 
 /** A time in the isotope's own unit, as a bare number: years for carbon-14, million years for the rest. */

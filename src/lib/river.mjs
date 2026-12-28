@@ -19,11 +19,11 @@
 // Grain-size names follow the Wentworth (1922) scale used by the USGS: clay < 1/256 mm, silt 1/256–1/16 mm,
 // sand 1/16–2 mm, gravel > 2 mm. Each choice uses one typical size from its class.
 export const GRAINS = [
-  { id: 'clay', name: 'Clay', mm: 0.002, color: '#9c7a68', note: 'tiny flakes that stick together' },
-  { id: 'silt', name: 'Silt', mm: 0.02, color: '#b49a7a', note: 'feels like flour' },
-  { id: 'fine-sand', name: 'Fine sand', mm: 0.2, color: '#dcc08a', note: 'like beach sand' },
-  { id: 'coarse-sand', name: 'Coarse sand', mm: 1, color: '#c9a56b', note: 'gritty, like sugar crystals' },
-  { id: 'gravel', name: 'Gravel', mm: 3, color: '#9b8c7a', note: 'small pebbles' },
+  { id: 'clay', name: 'Clay', mm: 0.002, color: '#8f8f8f', note: 'tiny flakes that stick together' },
+  { id: 'silt', name: 'Silt', mm: 0.02, color: '#c4b8a0', note: 'feels like flour' },
+  { id: 'fine-sand', name: 'Fine sand', mm: 0.2, color: '#ffe619', note: 'like beach sand' },
+  { id: 'coarse-sand', name: 'Coarse sand', mm: 1, color: '#fd9a52', note: 'gritty, like sugar crystals' },
+  { id: 'gravel', name: 'Gravel', mm: 3, color: '#5f6f7a', note: 'small pebbles' },
 ];
 export const GRAIN_IDS = GRAINS.map(g => g.id);
 export const grainById = id => GRAINS.find(g => g.id === id) ?? GRAINS[2];

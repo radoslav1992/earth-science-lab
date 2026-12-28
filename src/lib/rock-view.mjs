@@ -363,7 +363,7 @@ export function placeXY(place) {
 }
 // The zone label that lights up for each process.
 const zoneOf = code => (code === 'cs' ? 'slow' : ['cf', 'cg', 'cv'].includes(code) ? 'fast' : code ? OPTION_BY_CODE[code].process : '');
-export const FAMILY_COLORS = { magma: '#d8431b', intrusive: '#a8452a', extrusive: '#c4643a', sediment: '#8d7a5b', sedimentary: '#b8862b', metamorphic: '#6b5b95' };
+export const FAMILY_COLORS = { magma: '#e8501a', intrusive: '#a8230f', extrusive: '#4d4d4d', sediment: '#8a7400', sedimentary: '#35661b', metamorphic: '#812b92' };
 
 function staticSection() {
   const out = [];
