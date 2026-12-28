@@ -21,7 +21,7 @@ const labelAngle: Record<string, number> = { ashford: 0.1, bayview: 2.6, 'cedar-
     {circles.map(c => <circle class="circle" cx={c.x} cy={c.y} r={c.r} stroke={c.color} />)}
     {circles.map(c => {
       const a = labelAngle[c.id] ?? 0;
-      return <text x={(c.x + c.r * Math.cos(a)).toFixed(1)} y={(c.y + c.r * Math.sin(a)).toFixed(1)} fill={c.color} font-size="14" font-weight="700" paint-order="stroke" stroke="#efe3cc" stroke-width="4" text-anchor="middle" dy="-6">{Math.round(c.r)} km</text>;
+      return <text x={(c.x + c.r * Math.cos(a)).toFixed(1)} y={(c.y + c.r * Math.sin(a)).toFixed(1)} fill={c.color} font-size="14" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" text-anchor="middle" dy="-6">{Math.round(c.r)} km</text>;
     })}
   </Fragment>
   <g class="epicenter"><path d={star + 'Z'} /><text x={q.x + 16} y={q.y - 10}>Epicenter</text></g>

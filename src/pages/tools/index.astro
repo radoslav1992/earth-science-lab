@@ -25,7 +25,7 @@ import '../../components/platemap/platemap.css';
 const title = `Earth Science Labs: ${LabCount} Free Interactive Simulations`;
 const description = `${LabCount} free earth science labs and simulations: earthquakes, plate tectonics and a plate map, contour maps, rivers, rock layers, the water and rock cycles.`;
 const url = new URL('/tools/', Astro.site).href;
-const volcano = mapSvg(createTerrain('volcano'), { interval: 20, overlays: ['index'], className: 'lab-thumb-map', label: 'Contour map of a volcano with a crater at its summit' });
+const volcano = mapSvg(createTerrain('volcano'), { interval: 20, overlays: ['index'], label: 'Contour map of a volcano with a crater at its summit' });
 const river = planInner(simulate(RIVER_START), RIVER_START.t);
 // Granite lifted, weathered, laid down as mud, cemented into shale and squeezed into schist.
 const rockJourney = replay('granite', ['up', 'we', 'dm', 'cc', 'h3']).states;
@@ -44,17 +44,16 @@ const itemList = {
 <Layout title={title} description={description} section="Labs" crumbs={[['Labs']]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(itemList)} />
   <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">All labs</span>
+    <div class="page-head">
       <h1>Earth science labs and simulations</h1>
       <p class="lede">{LabCount} free virtual labs for earth science classes. Each lab is a small, working model of the Earth system. Change the conditions, see how Earth responds, and check your thinking against the numbers. Every lab comes with a one-page classroom activity and an answer key.</p>
     </div>
 
-    <section class="section lab-list" aria-label="Labs">
+    <section class="lab-list" aria-label="Labs">
       {labs.map(lab => {
         const act = activityFor(lab.slug);
         return (
-          <article class="card lab-card">
+          <article class="lab-card" data-unit={lab.slug}>
             <a class="lab-thumb" href={`/tools/${lab.slug}/`} tabindex="-1" aria-hidden="true">
               {lab.slug === 'earthquake-epicenter' && <EpicenterDiagram />}
               {lab.slug === 'plate-tectonics' && <CrossSection boundary="convergent-oc" />}
@@ -66,10 +65,10 @@ const itemList = {
               {lab.slug === 'water-cycle' && <svg class="wc-scene" viewBox={`0 0 ${WATER_VIEW.width} ${WATER_VIEW.height}`} role="img" aria-label="Water cycle diagram: ocean, atmosphere, glacier, ice sheet, soil, plants, river, lake and groundwater" set:html={sceneBaseSvg()} />}
             </a>
             <div class="lab-body">
-              <span class="eyebrow">{lab.kind}</span>
               <h2><a href={`/tools/${lab.slug}/`}>{lab.name}</a></h2>
-              <p>{lab.blurb}</p>
-              {act && <p class="muted lab-meta">{act.grade} · {act.minutes}-minute classroom activity{act.standards.length ? ` · NGSS ${act.standards.join(', ')}` : ''}</p>}
+              <p class="lab-kind">{lab.kind}</p>
+              <p set:html={lab.blurb.replace('S–P lag', '<span class="nowrap">S–P lag</span>')} />
+              {act && <p class="lab-meta">{act.minutes}-minute classroom activity for {act.grade.toLowerCase()}{act.standards.length ? `, NGSS ${act.standards.join(' and ')}` : ''}.</p>}
               <p class="page-actions"><a class="btn primary" href={`/tools/${lab.slug}/`}>Open the lab<span class="visually-hidden">: {lab.name}</span></a>{act && <a class="btn" href={`/tools/${lab.slug}/activity/`}>Classroom activity<span class="visually-hidden">: {act.title}</span></a>}</p>
             </div>
           </article>
@@ -85,17 +84,21 @@ const itemList = {
 </Layout>
 
 <style>
-  .lab-list { display: grid; gap: 18px; }
-  .lab-card { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 22px; align-items: center; }
-  .lab-thumb { display: block; border-radius: 10px; overflow: hidden; background: var(--paper); border: 1px solid var(--line); }
-  .lab-thumb :global(svg) { display: block; width: 100%; height: auto; }
-  .lab-body h2 { margin: 6px 0 8px; font-size: 1.45rem; }
-  .lab-body h2 a { color: inherit; text-decoration: none; }
-  .lab-body h2 a:hover { text-decoration: underline; }
-  .lab-body p { margin: 0 0 8px; }
-  .lab-meta { font-size: .92rem; }
+  /* The labs stack up like a stratigraphic column: one bed per lab, with its color and rock symbol down the left edge. */
+  .lab-list { margin-top: 22px; border: 2px solid var(--ink); }
+  .lab-card { position: relative; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 30px; align-items: center; padding: 22px 28px 22px 104px; }
+  .lab-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 76px; background: var(--bed), var(--unit); border-right: var(--rule); }
+  .lab-card + .lab-card { border-top: 2px solid var(--ink); }
+  .lab-thumb { display: block; border: var(--rule); overflow: hidden; background: #fff; }
+  .lab-thumb :global(svg) { display: block; width: 100%; height: auto; border: 0; }
+  .lab-body h2 { margin: 0; font-size: 1.6rem; }
+  .lab-body h2 a { color: var(--ink); text-decoration-thickness: 1.5px; }
+  .lab-body h2 a:hover { color: var(--water-deep); }
+  .lab-body p { margin: 0 0 8px; max-width: 72ch; }
   .lab-body .page-actions { margin: 14px 0 0; }
-  @media (max-width: 720px) {
-    .lab-card { grid-template-columns: 1fr; gap: 14px; }
+  @media (max-width: 900px) {
+    .lab-card { grid-template-columns: 1fr; gap: 14px; padding: 18px 16px 20px 46px; }
+    .lab-card::before { width: 30px; }
+    .lab-thumb { max-width: 460px; }
   }
 </style>

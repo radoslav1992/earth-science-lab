@@ -98,7 +98,7 @@ export function regionHtml(region) {
 export function boundaryHtml(b) {
   const d = describeBoundary(b);
   return `<h3>${d.title}</h3><p class="pm-type">${dot(d.type)}<strong>${d.typeLabel}</strong></p><p>${d.plates} ${d.text}</p>`
-    + (d.href ? `<p><a class="pm-cross" href="${d.href}">See this kind of boundary in cross-section: ${d.link} →</a></p>` : '');
+    + (d.href ? `<p><a class="pm-cross" href="${d.href}">See this kind of boundary in cross-section: ${d.link}</a></p>` : '');
 }
 /** Details of one plate. */
 export function plateHtml(plate) {
@@ -116,15 +116,15 @@ export function listHtml(region, layers, { disabled = false } = {}) {
   const off = disabled ? ' disabled' : '';
   const group = (title, items) => (items.length ? `<div class="pm-list-group"><h4>${title} (${items.length})</h4><div class="pm-list-items">${items.join('')}</div></div>` : '');
   const boundaries = view.boundaries.filter(b => boundaryType(b) === 'zone' || layers.includes(boundaryType(b)))
-    .map(b => `<button type="button" class="pm-item" data-pick-b="${b.id}"${off}>${dot(boundaryType(b))}${b.name}</button>`);
+    .map(b => `<button type="button" class="chip pm-item" data-pick-b="${b.id}"${off}>${dot(boundaryType(b))}${b.name}</button>`);
   const quakes = !layers.includes('quakes') ? [] : [...view.quakes].sort((a, b) => b.magnitude - a.magnitude)
-    .map(q => `<button type="button" class="pm-item" data-pick-f="${q.id}"${off}>${q.name}, ${q.year} <span class="pm-item-more">M${q.magnitude.toFixed(1)}</span></button>`);
+    .map(q => `<button type="button" class="chip pm-item" data-pick-f="${q.id}"${off}>${q.name}, ${q.year} <span class="pm-item-more">M${q.magnitude.toFixed(1)}</span></button>`);
   const volcanoes = !layers.includes('volcanoes') ? [] : view.volcanoes
-    .map(v => `<button type="button" class="pm-item" data-pick-f="${v.id}"${off}>${v.name} <span class="pm-item-more">${v.place}${v.hotspot ? ', hotspot' : ''}</span></button>`);
+    .map(v => `<button type="button" class="chip pm-item" data-pick-f="${v.id}"${off}>${v.name} <span class="pm-item-more">${v.place}${v.hotspot ? ', hotspot' : ''}</span></button>`);
   const plates = !layers.includes('names') ? [] : PLATES.filter(p => plateLabels(p).some(({ at: [lon, lat] }) => {
     const [w, e, s, n] = region.bounds;
     return lat >= s && lat <= n && ((lon >= w && lon <= e) || (lon + 360 >= w && lon + 360 <= e));
-  })).map(p => `<button type="button" class="pm-item" data-pick-p="${p.id}"${off}>${p.name}</button>`);
+  })).map(p => `<button type="button" class="chip pm-item" data-pick-p="${p.id}"${off}>${p.name}</button>`);
   return group('Boundaries in this view', boundaries) + group('Earthquake examples', quakes) + group('Volcano examples', volcanoes) + group('Plates named in this view', plates);
 }
 /** The legend: one line sample for each boundary type, then the markers. */

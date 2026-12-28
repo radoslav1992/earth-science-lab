@@ -254,7 +254,7 @@ export function initRiver(root: HTMLElement) {
       qShow.innerHTML = hjulstromSvg({ speed, grain, neutral: true, label: `Hjulström diagram with a line at ${speed} cm/s and a dot for ${g.name.toLowerCase()} (${fmt(g.mm, 3)} mm).` });
     } else if (q.kind === 'setups') {
       const rows = q.setups!.map((s: Settings, i: number) => `<tr><th scope="row">${String.fromCharCode(65 + i)}</th><td>${fmt(s.slope)}%</td><td>${fmt(s.flow)} L/min</td><td>${grainById(s.grain).name}</td><td><button type="button" class="btn small" data-try="${i}">Try</button></td></tr>`).join('');
-      qShow.innerHTML = `<div class="table-wrap rv-setups"><table><thead><tr><th scope="col">Setup</th><th scope="col">Slope</th><th scope="col">Flow</th><th scope="col">Sediment</th><th scope="col"><span class="visually-hidden">Load</span></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      qShow.innerHTML = `<div class="table-wrap rv-setups" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Setup</th><th scope="col">Slope</th><th scope="col">Flow</th><th scope="col">Sediment</th><th scope="col"><span class="visually-hidden">Load</span></th></tr></thead><tbody>${rows}</tbody></table></div>`;
       qShow.querySelectorAll<HTMLButtonElement>('[data-try]').forEach(b => b.addEventListener('click', () => loadSetup(q.setups![Number(b.dataset.try)])));
     } else if (q.kind === 'bend' || q.kind === 'fan') {
       const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn', textContent: 'Set it up in the sandbox' });
@@ -267,7 +267,7 @@ export function initRiver(root: HTMLElement) {
     qChoices.replaceChildren(...q.choices.map((choice: string, i: number) => {
       const name = q.choiceNames![choice];
       const label = q.kind === 'setups' ? `${String.fromCharCode(65 + i)}: ${name.charAt(0).toUpperCase()}${name.slice(1)}` : name;
-      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn rv-choice', textContent: label });
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn tool-answer', textContent: label });
       b.dataset.choice = choice;
       b.addEventListener('click', () => answer(choice));
       return b;
@@ -283,13 +283,13 @@ export function initRiver(root: HTMLElement) {
     const q = questions[quiz.index], right = choice === q.answer;
     if (right) quiz.score++;
     $('[data-q-score]').textContent = String(quiz.score);
-    for (const b of qChoices.querySelectorAll<HTMLButtonElement>('.rv-choice')) {
+    for (const b of qChoices.querySelectorAll<HTMLButtonElement>('.tool-answer')) {
       b.disabled = true;
       b.classList.toggle('right', b.dataset.choice === q.answer);
       b.classList.toggle('wrong', b.dataset.choice === choice && !right);
     }
     const name = q.kind === 'setups' ? `${String.fromCharCode(65 + Number(q.answer))}: ${q.choiceNames![q.answer]}` : q.choiceNames![q.answer];
-    qFeedback.className = `rv-feedback ${right ? 'good' : 'miss'}`;
+    qFeedback.className = `tool-feedback ${right ? 'good' : 'miss'}`;
     qFeedback.textContent = `${right ? 'Correct!' : `Not quite. The answer is ${name.charAt(0).toLowerCase() + name.slice(1)}.`} ${q.explain}`;
     qFeedback.hidden = false;
     qNext.textContent = quiz.index === questions.length - 1 ? 'See my score' : 'Next question';
@@ -301,7 +301,7 @@ export function initRiver(root: HTMLElement) {
       quiz.index++;
       showQuestion();
       announce(`Question ${quiz.index + 1} of ${questions.length}. ${questions[quiz.index].prompt}`);
-      $<HTMLButtonElement>('.rv-choice').focus();
+      $<HTMLButtonElement>('.tool-answer').focus();
       return;
     }
     qBox.hidden = true;
@@ -317,7 +317,7 @@ export function initRiver(root: HTMLElement) {
     track('river_challenge_complete', { score: quiz.score, total });
   });
   function restartQuiz() { quiz.index = 0; quiz.score = 0; showQuestion(); }
-  $('[data-q-restart]').addEventListener('click', () => { restartQuiz(); announce('Challenge restarted. Question 1.'); $<HTMLButtonElement>('.rv-choice').focus(); });
+  $('[data-q-restart]').addEventListener('click', () => { restartQuiz(); announce('Challenge restarted. Question 1.'); $<HTMLButtonElement>('.tool-answer').focus(); });
   $('[data-q-explore]').addEventListener('click', () => { setMode('explore'); announce('Explore mode.'); });
 
   // ---------- modes and sharing ----------
@@ -336,7 +336,7 @@ export function initRiver(root: HTMLElement) {
     showNote('');
     setMode(b.dataset.modeBtn as Mode);
     announce(state.mode === 'challenge' ? `Challenge: ${CHALLENGE_COUNT} questions. ${questions[0].prompt}` : 'Explore mode.');
-    if (state.mode === 'challenge') $<HTMLButtonElement>('.rv-choice').focus();
+    if (state.mode === 'challenge') $<HTMLButtonElement>('.tool-answer').focus();
   });
 
   const copyBtn = $<HTMLButtonElement>('[data-copy-link]');

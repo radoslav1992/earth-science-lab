@@ -1,0 +1,142 @@
+/* Earthquake Epicenter Finder: the region map, the seismograms, the travel-time graph and the finder's layout. */
+
+/* Map (shared by the finder and the static diagrams) */
+.quake-map { display: block; width: 100%; height: auto; border: var(--rule); background: #fff; font-family: var(--font-body); }
+.quake-map .land { fill: #fff; }
+.quake-map .ocean { fill: #cfe4f2; }
+.quake-map .coast { fill: none; stroke: var(--water-deep); stroke-width: 2; }
+.quake-map .grid-line { stroke: #e2e2e2; stroke-width: 1; }
+.quake-map .grid-line.major { stroke: #c2c2c2; }
+.quake-map .grid-label { fill: var(--muted); font-size: 12px; }
+.quake-map .ocean-label { fill: var(--water-deep); font-size: 14px; font-weight: 600; letter-spacing: .2em; }
+.quake-map .town circle { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+.quake-map .town text { fill: var(--ink); font-size: 13px; }
+.quake-map .station text { font-size: 15px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.quake-map .station path { stroke: #fff; stroke-width: 1.5; }
+.quake-map .scale-bar rect { fill: var(--ink); }
+.quake-map .scale-bar rect.alt { fill: #fff; stroke: var(--ink); stroke-width: 1; }
+.quake-map .scale-bar text, .quake-map .north text { fill: var(--ink); font-size: 12px; font-weight: 700; }
+.quake-map .north path { fill: var(--ink); }
+.quake-map .circle { fill: none; stroke-width: 2.5; }
+.quake-map .circle-fill { stroke: none; opacity: .08; }
+.quake-map .true-circle { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.quake-map .epicenter path { fill: var(--s-wave); stroke: #fff; stroke-width: 2; }
+.quake-map .epicenter text { fill: var(--miss); font-size: 14px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+@media (max-width: 600px) { .quake-map .town text { font-size: 15px; } .quake-map .grid-label { font-size: 14px; } .quake-map .station text { font-size: 18px; } }
+
+/* Seismograms: ink on drum paper */
+.trace { display: block; width: 100%; height: auto; background: #fff; border: var(--rule); }
+.trace .trace-grid line { stroke: #dcdcdc; }
+.trace .trace-axis { stroke: #8a8a8a; }
+.trace .trace-label { fill: var(--muted); font-size: 13px; font-family: var(--font-body); }
+.trace .trace-line { fill: none; stroke: var(--ink); stroke-width: 1.15; stroke-linejoin: round; }
+.pick line { stroke-width: 2.5; }
+.pick text { font: 700 15px var(--font-body); }
+.pick-p line { stroke: var(--p-wave); } .pick-p text { fill: var(--p-wave); }
+.pick-s line { stroke: var(--s-wave); } .pick-s text { fill: var(--s-wave); }
+@media (max-width: 600px) { .trace .trace-label { font-size: 20px; } .trace .trace-label.minor { display: none; } }
+
+/* Travel-time graph */
+.travel-graph { display: block; width: 100%; height: auto; max-width: 520px; font-family: var(--font-body); }
+.travel-graph .axis { stroke: var(--ink); stroke-width: 1.4; }
+.travel-graph .gridline { stroke: #dcdcdc; }
+.travel-graph text { fill: var(--muted); font-size: 12px; }
+.travel-graph .curve-p { stroke: var(--p-wave); stroke-width: 3; fill: none; }
+.travel-graph .curve-s { stroke: var(--s-wave); stroke-width: 3; fill: none; }
+.travel-graph .curve-label { font-weight: 700; font-size: 13px; }
+.travel-graph .curve-label.p { fill: var(--p-wave); }
+.travel-graph .curve-label.s { fill: var(--s-wave); }
+
+/* The finder */
+.stepper { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; flex: 1 1 0; gap: 4px 12px; list-style: none; padding: 0; margin: 0; counter-reset: step; }
+.stepper li { display: grid; grid-template-columns: auto auto; align-items: center; gap: 7px; margin: 0; max-width: 146px; font-size: .9rem; line-height: 1.15; counter-increment: step; }
+.stepper li::before { content: counter(step); display: grid; place-items: center; width: 26px; height: 26px; border: var(--rule); background: #fff; font: 700 .9rem/1 var(--font-display); }
+.stepper li.current { font-weight: 700; }
+.stepper li.current::before { background: var(--unit); color: var(--unit-ink); }
+.stepper li.done::before { content: '✓'; background: var(--good); color: #fff; font-family: var(--font-body); }
+.finder-grid { display: grid; }
+.finder-grid > * { min-width: 0; }
+.station-card { --station: var(--ink); padding: 9px 14px 10px; border-left: 8px solid var(--station); }
+.station-card + .station-card { border-top: var(--rule); }
+.station-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; margin-bottom: 4px; }
+.station-head h3 { font-size: 1.08rem; margin: 0; }
+.station-head h3 small { font: 500 .92rem var(--font-body); color: var(--muted); margin-left: 4px; }
+.station-status { font-size: .92rem; color: var(--muted); }
+.station-status.good { color: var(--good); font-weight: 700; }
+.trace-picker { cursor: crosshair; touch-action: manipulation; }
+.pick-hint { font-size: .95rem; margin: 5px 0 0; }
+.station-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin-top: 5px; align-items: end; }
+@media (min-width: 560px) { .station-fields { grid-template-columns: 1fr 1fr .8fr 1.35fr; } }
+.distance-row { display: flex; gap: 6px; }
+.distance-row input { flex: 1; }
+.distance-row .btn { flex: none; padding: 6px 10px; }
+.working { font-size: .92rem; color: var(--muted); margin: 5px 0 0; }
+.working:empty { display: none; }
+.feedback { font-size: .95rem; margin: 5px 0 0; }
+.feedback.good { color: var(--good); font-weight: 700; }
+.feedback.hint { color: var(--miss); }
+.amplitude-line { font-size: .92rem; color: var(--muted); margin: 5px 0 0; }
+.finder-map-col .quake-map { border-width: 0 0 1.5px; }
+.finder-map { touch-action: manipulation; cursor: crosshair; }
+.finder[data-mode='explore'] .finder-map { touch-action: none; }
+.finder[data-mode='explore'] .finder-map-col { order: -1; }
+.finder-map:focus-visible { outline-offset: -4px; }
+.circle-hit { fill: none; stroke: transparent; stroke-width: 16; cursor: grab; touch-action: none; pointer-events: stroke; }
+.circle-handle { stroke: #fff; stroke-width: 2; cursor: grab; touch-action: none; }
+.circle-handle:focus-visible { outline: none; stroke: var(--ink); stroke-width: 3; }
+.guess path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.guess circle { fill: rgba(255, 255, 255, .7); stroke: var(--ink); stroke-width: 2; }
+.error-line { stroke: var(--miss); stroke-width: 2; stroke-dasharray: 3 4; }
+.error-label { fill: var(--miss); font-size: 14px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.error-triangle { fill: rgba(200, 50, 29, .28); stroke: var(--miss); stroke-width: 1; }
+[data-layer='ambiguity'] circle { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 4 3; }
+[data-layer='ambiguity'] text { font-size: 18px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.quake-marker { cursor: grab; touch-action: none; }
+.quake-marker:focus-visible { outline: none; box-shadow: none; }
+.quake-marker:focus-visible path { stroke: var(--ink); stroke-width: 3; }
+.wavefront { fill: none; stroke-width: 2.5; }
+.wavefront.p { stroke: var(--p-wave); }
+.wavefront.s { stroke: var(--s-wave); }
+.map-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 9px 16px 0; font-size: .92rem; }
+.map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.map-legend svg { flex: none; }
+.map-help, .mode-intro { margin: 6px 16px 0; font-size: .95rem; }
+.mode-intro { margin: 0; padding: 12px 16px; border-top: var(--rule); }
+.finder-panel { padding: 12px 16px; }
+.finder-panel h3 { font-size: 1.1rem; margin-bottom: .4em; }
+.finder-panel p:last-child { margin-bottom: 0; }
+.result { background: var(--good-tint); border-top: var(--rule); }
+.result .big { font: 700 1.6rem/1.2 var(--font-display); color: var(--good); }
+.result ul { margin: .4em 0 .8em; }
+.reveal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.reveal-row p { margin: 0; }
+.magnitude-box { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--good); }
+.magnitude-box .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.explore-controls { display: grid; gap: 12px; }
+.explore-controls input[type='range'] { width: 100%; }
+.explore-readout { margin: 6px 0 0; }
+.explore-readout b { font-variant-numeric: lining-nums tabular-nums; }
+@media (min-width: 1200px) { .stepper { flex: none; grid-template-columns: 122px 134px 160px 112px; } }
+details.graph-details { padding: 0 16px; border-top: var(--rule); }
+details.graph-details summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+details.graph-details[open] { padding-bottom: 14px; }
+@media (min-width: 980px) {
+  .finder-grid { grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); align-items: stretch; }
+  .finder-stations { border-right: var(--rule); }
+  .finder[data-mode='explore'] .finder-map-col { order: 0; }
+}
+@media (max-width: 979px) {
+  .finder-map-col { border-top: var(--rule); }
+  .finder .tool-bar { flex-direction: row; }
+  .stepper { order: 3; flex-basis: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .stepper li { font-size: .84rem; }
+}
+@media (max-width: 600px) {
+  .stepper { display: none; }
+  .station-card { padding: 9px 10px 10px; }
+  /* Reset goes up beside the modes, so the bar takes two rows */
+  .finder .tool-bar .tool-set { display: contents; }
+  .finder .tool-bar [data-reset] { order: 1; }
+  .finder .tool-bar .toggle { order: 2; }
+  .finder .tool-bar [data-copy-link] { order: 3; }
+}

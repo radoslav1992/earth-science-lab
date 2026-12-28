@@ -14,15 +14,16 @@ export const RECORD_SECONDS = 200; // length of each seismogram
 // Map coordinates are kilometers from the north-west corner: x grows east, y grows south.
 export const REGION = { width: 600, height: 400 };
 export const STATIONS = [
-  { id: 'ashford', name: 'Ashford', code: 'ASH', x: 110, y: 95, color: '#a34722' },
-  { id: 'bayview', name: 'Bayview', code: 'BAY', x: 505, y: 140, color: '#1f5f66' },
-  { id: 'cedar-ridge', name: 'Cedar Ridge', code: 'CDR', x: 250, y: 335, color: '#6b5a1e' },
+  { id: 'ashford', name: 'Ashford', code: 'ASH', x: 110, y: 95, color: '#8a4300' },
+  { id: 'bayview', name: 'Bayview', code: 'BAY', x: 505, y: 140, color: '#35661b' },
+  { id: 'cedar-ridge', name: 'Cedar Ridge', code: 'CDR', x: 250, y: 335, color: '#812b92' },
 ];
+// east: false puts the name west of the dot, clear of the coast.
 export const TOWNS = [
   { name: 'Millbrook', x: 330, y: 118 },
   { name: 'Pinecrest', x: 140, y: 245 },
   { name: 'Harlow', x: 410, y: 262 },
-  { name: 'Saltmarsh', x: 460, y: 352 },
+  { name: 'Saltmarsh', x: 460, y: 352, east: false },
   { name: 'Fenwick', x: 248, y: 50 },
 ];
 // Coast: land to the west, ocean to the east.

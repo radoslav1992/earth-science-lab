@@ -6,12 +6,12 @@ import { VP, VS } from '../lib/seismology.mjs';
 import { labCount } from '../lib/labs.mjs';
 ---
 <Layout title="About Earth Science Lab" description="Earth Science Lab makes free interactive earth science simulations for students aged 10–16 and their teachers, from the makers of Interactive Periodic Table." section="About" crumbs={[['About']]}>
-  <div class="wrap prose">
-    <div class="page-intro">
-      <span class="eyebrow">About</span>
+  <div class="wrap">
+    <div class="page-head">
       <h1>About Earth Science Lab</h1>
       <p class="lede">{site.tagline} Earth Science Lab is a collection of free, interactive simulations that let students aged about 10 to 16 work like earth scientists.</p>
     </div>
+    <div class="prose">
     <h2>What we make</h2>
     <p>Each lab is a small working model you can change, paired with a short explanation, a printable classroom activity and a teacher answer key. There are {labCount} labs: the <a href="/tools/earthquake-epicenter/">Earthquake Epicenter Finder</a>, the <a href="/tools/plate-tectonics/">Plate Tectonics Explorer</a>, the <a href="/tools/contour-map/">Contour Map Playground</a>, the <a href="/tools/river-erosion/">River Erosion Sandbox</a>, the <a href="/tools/water-cycle/">Water Cycle Explorer</a>, the <a href="/tools/rock-cycle/">Rock Cycle Builder</a>, the <a href="/tools/rock-layers/">Rock Layers Lab</a> and the <a href="/tools/plate-map/">Plate Boundaries Map</a>. <a href="/tools/">See them all</a>.</p>
     <h2>How the models work</h2>
@@ -23,5 +23,6 @@ import { labCount } from '../lib/labs.mjs';
     <p>The labs work with a keyboard, respect your device’s reduced-motion setting, and offer typed inputs wherever there is something to drag. If something does not work for you or your students, please tell us.</p>
     <h2>Contact</h2>
     <p>Questions, corrections and classroom stories are welcome at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+    </div>
   </div>
 </Layout>

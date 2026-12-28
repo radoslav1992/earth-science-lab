@@ -4,7 +4,7 @@ const { act, answers = false } = Astro.props;
 const record: string[] = act.record;
 const rows: [string, Record<string, string>][] = act.rows;
 ---
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table">
   <table class="record-table">
     <thead><tr><th scope="col">{act.rowHeader ?? 'Station'}</th>{record.map(col => <th scope="col">{col}</th>)}</tr></thead>
     <tbody>

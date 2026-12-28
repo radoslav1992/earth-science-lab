@@ -1,6 +1,7 @@
 ---
 // The interactive Earthquake Epicenter Finder. The server renders the Guided quake (traces, map, empty
 // readings) with its controls disabled; src/scripts/epicenter.ts switches them on and runs every mode.
+import '../styles/tool.css';
 import QuakeMap from './QuakeMap.astro';
 import Seismogram from './Seismogram.astro';
 import TravelTimeGraph from './TravelTimeGraph.astro';
@@ -9,33 +10,32 @@ import { traceSeed } from '../lib/seismogram.mjs';
 
 const guided = readings(GUIDED);
 ---
-<section class="finder" id="finder" data-finder data-mode="guided" aria-label="Earthquake Epicenter Finder">
-  <div class="finder-bar">
+<section class="tool finder" id="finder" data-finder data-mode="guided" aria-label="Earthquake Epicenter Finder">
+  <div class="tool-bar">
     <div class="mode-switch" role="group" aria-label="Mode">
       <button type="button" data-mode-btn="guided" aria-pressed="true" disabled>Guided</button>
       <button type="button" data-mode-btn="challenge" aria-pressed="false" disabled>Challenge</button>
       <button type="button" data-mode-btn="explore" aria-pressed="false" disabled>Explore</button>
     </div>
-    <div class="finder-tools">
+    <ol class="stepper" data-stepper>
+      <li data-step="1" class="current">Read the seismograms</li>
+      <li data-step="2">Convert lag to distance</li>
+      <li data-step="3">Draw circles, click the epicenter</li>
+      <li data-step="4">Reveal and check</li>
+    </ol>
+    <div class="tool-set">
       <label class="toggle" data-snap-label><input type="checkbox" data-snap checked disabled /> Snap to arrivals (easy)</label>
       <button type="button" class="btn small" data-copy-link disabled>Copy share link</button>
       <button type="button" class="btn small" data-reset disabled>Reset</button>
     </div>
   </div>
-  <div class="note finder-note" data-note hidden></div>
-  <noscript><p class="note noscript-note">The finder needs JavaScript to run. Below the tool, a worked example walks through this same earthquake step by step, with the finished map.</p></noscript>
-  <p class="mode-intro" data-mode-intro>Guided example: an earthquake has just been recorded at three seismograph stations. Follow the four steps to find where it started. Hints tell you if a reading looks off.</p>
+  <div class="note" data-note hidden></div>
+  <noscript><p class="note">The finder needs JavaScript to run. Below the tool, a worked example walks through this same earthquake step by step, with the finished map.</p></noscript>
   <div class="challenge-bar" data-challenge-bar hidden>
     <span>Quake <strong data-round>1</strong> of 3</span>
     <span>Score <strong data-score>0</strong></span>
     <span class="muted-inverse" data-challenge-code></span>
   </div>
-  <ol class="stepper" data-stepper>
-    <li data-step="1" class="current">Read the seismograms</li>
-    <li data-step="2">Convert lag to distance</li>
-    <li data-step="3">Draw circles, click the epicenter</li>
-    <li data-step="4">Reveal and check</li>
-  </ol>
 
   <div class="finder-grid">
     <div class="finder-stations" data-stations>
@@ -83,8 +83,8 @@ const guided = readings(GUIDED);
       </QuakeMap>
       <div class="map-legend" aria-hidden="true">
         {STATIONS.map(st => <span><svg width="14" height="12" viewBox="0 0 14 12"><path d="M7 0 L14 12 L0 12 Z" fill={st.color} /></svg>{st.name}</span>)}
-        <span><svg width="14" height="14" viewBox="-7 -7 14 14"><path d="M-5 0H5M0 -5V5" stroke="#2a2724" stroke-width="2.4" /></svg>Your guess</span>
-        <span><svg width="14" height="14" viewBox="-7 -7 14 14"><path d="M0 -6.5 1.9 -2 6.5 -2 2.8 1 4.2 6 0 3 -4.2 6 -2.8 1 -6.5 -2 -1.9 -2Z" fill="#b4502b" /></svg>Epicenter</span>
+        <span><svg width="14" height="14" viewBox="-7 -7 14 14"><path d="M-5 0H5M0 -5V5" stroke="#1a1a1a" stroke-width="2.4" /></svg>Your guess</span>
+        <span><svg width="14" height="14" viewBox="-7 -7 14 14"><path d="M0 -6.5 1.9 -2 6.5 -2 2.8 1 4.2 6 0 3 -4.2 6 -2.8 1 -6.5 -2 -1.9 -2Z" fill="#c8321d" /></svg>Epicenter</span>
       </div>
       <p class="map-help" data-map-help>Type a distance or drag a circle's edge. Then click where the three circles meet.</p>
 
@@ -103,6 +103,7 @@ const guided = readings(GUIDED);
         </div>
       </div>
       <div class="finder-panel result" data-result hidden tabindex="-1"></div>
+      <p class="mode-intro" data-mode-intro>Guided example: an earthquake has just been recorded at three seismograph stations. Follow the four steps to find where it started. Hints tell you if a reading looks off.</p>
       <details class="graph-details">
         <summary>Prefer a graph? Read distance off the travel-time graph</summary>
         <p class="pick-hint">The S–P lag is the gap between the two lines. Slide along until the gap matches your lag, then read the distance below. Each station you measure gets a bar here.</p>

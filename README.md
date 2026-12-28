@@ -62,7 +62,8 @@ npm test           # model, share-link, worksheet, config and waitlist tests (no
 npm run build      # writes dist/
 npm run check      # checks dist/: unique titles and H1s, valid JSON-LD, local links, answer keys and activities noindex and out of the sitemap (except the earthquake-epicenter activity, which earns its own clicks)
 npm run preview    # serves dist/
-npm run og-image   # re-renders public/og-image.png (1200×630) with Playwright
+npm run cutaway    # redraws public/cutaway.svg and src/lib/cutaway.json, the home page's cross-section (only after changing the script)
+npm run og-image   # re-renders public/og-image.png (1200×630) from the cutaway with Playwright
 npm run map-land   # re-generates src/lib/plate-map-land.mjs from the world-atlas package (only after changing the script)
 ```
 
@@ -112,6 +113,12 @@ npm run map-land   # re-generates src/lib/plate-map-land.mjs from the world-atla
 | `src/lib/plate-map-view.mjs` | The map SVG (a plain latitude–longitude grid, with the land drawn three times so that close-ups can cross the 180° line), view boxes for regions and the lab's shared markup |
 | `src/lib/activities/plate-map.mjs` | The plate boundaries map worksheet and answer key (imported by `activities.mjs`) |
 | `src/components/platemap/` | The map's markup (`PlateMapLab.astro`), interactive code (`map.ts`) and styles (`platemap.css`) |
+| `scripts/cutaway.mjs` | Draws the home page's geologic cutaway: folds, faults, rock symbols, the volcano and the river, all computed. Writes `public/cutaway.svg` and `src/lib/cutaway.json` (where each lab sits in the picture) |
+| `src/styles/global.css` | Page styles: colors, type, buttons, the lab title band, reading sections, worksheets and print |
+| `src/styles/units.css` | One map unit per lab: its period color (International Chronostratigraphic Chart) and rock symbol, set by `data-unit="<lab slug>"` |
+| `src/styles/tool.css` | The frame every lab shares: bar, mode switch, choice buttons, panels, fields and challenge answers. `src/styles/epicenter.css` adds the finder's own parts |
+| `src/components/LabBand.astro`, `src/components/LabAbout.astro` | A lab page's title band with the teacher buttons, and the introduction under the lab |
+| `public/fonts/` | Besley (headings) and National Park (everything else), both under the SIL Open Font License, served from this site |
 | `src/lib/labs.mjs` | Every lab in menu order: name, menu section, topic and blurb for the Labs hub and the home page, plus `labCount`, the number of labs as a word |
 | `src/lib/site.mjs` | Site name, URL, contact address and the Google Analytics ID |
 | `src/lib/waitlist.mjs` | Teacher plan waitlist: reads the two `PUBLIC_*` settings, the form's choices, result messages and the prompt's 30-day dismissal |

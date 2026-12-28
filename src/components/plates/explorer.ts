@@ -13,7 +13,7 @@ type Mode = 'explore' | 'challenge';
 type Question = (typeof CHALLENGE)[number];
 
 const PLAY_RATE = 2; // million years per second of animation: 0 to 20 Myr in 10 s
-const choiceLabel = (key: string) => `${TYPE_NAMES[CASES[key].type]} · ${PLATE_NAMES[CASES[key].plates]}`;
+const choiceLabel = (key: string) => `${TYPE_NAMES[CASES[key].type]}, ${PLATE_NAMES[CASES[key].plates]}`;
 
 export function initPlates(root: HTMLElement) {
   const $ = <T extends Element = HTMLElement>(selector: string) => root.querySelector(selector) as T;
@@ -200,7 +200,7 @@ export function initPlates(root: HTMLElement) {
       qShow.querySelector('svg')!.setAttribute('aria-label', `Mystery map. ${q.describe}`);
     }
     qChoices.replaceChildren(...q.choices.map(choice => {
-      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn pt-choice', textContent: choiceLabel(choice) });
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn tool-answer', textContent: choiceLabel(choice) });
       b.dataset.choice = choice;
       b.addEventListener('click', () => answer(choice));
       return b;
@@ -216,12 +216,12 @@ export function initPlates(root: HTMLElement) {
     const q = CHALLENGE[quiz.index], right = choice === q.answer;
     if (right) quiz.score++;
     $('[data-q-score]').textContent = String(quiz.score);
-    for (const b of $$<HTMLButtonElement>('.pt-choice')) {
+    for (const b of $$<HTMLButtonElement>('.tool-answer')) {
       b.disabled = true;
       b.classList.toggle('right', b.dataset.choice === q.answer);
       b.classList.toggle('wrong', b.dataset.choice === choice && !right);
     }
-    qFeedback.className = `pt-feedback ${right ? 'good' : 'miss'}`;
+    qFeedback.className = `tool-feedback ${right ? 'good' : 'miss'}`;
     qFeedback.textContent = `${right ? 'Correct!' : `Not quite. The answer is ${choiceLabel(q.answer)}.`} ${q.explain}`;
     qFeedback.hidden = false;
     qNext.textContent = quiz.index === CHALLENGE.length - 1 ? 'See my score' : 'Next question';
@@ -233,7 +233,7 @@ export function initPlates(root: HTMLElement) {
       quiz.index++;
       showQuestion();
       announce(`Question ${quiz.index + 1} of ${CHALLENGE.length}. ${CHALLENGE[quiz.index].prompt}`);
-      $<HTMLButtonElement>('.pt-choice').focus();
+      $<HTMLButtonElement>('.tool-answer').focus();
       return;
     }
     qBox.hidden = true;
@@ -249,7 +249,7 @@ export function initPlates(root: HTMLElement) {
     track('plates_challenge_complete', { score: quiz.score, total });
   });
   function restartQuiz() { quiz.index = 0; quiz.score = 0; showQuestion(); }
-  $('[data-q-restart]').addEventListener('click', () => { restartQuiz(); announce('Challenge restarted. Question 1.'); $<HTMLButtonElement>('.pt-choice').focus(); });
+  $('[data-q-restart]').addEventListener('click', () => { restartQuiz(); announce('Challenge restarted. Question 1.'); $<HTMLButtonElement>('.tool-answer').focus(); });
   $('[data-q-explore]').addEventListener('click', () => { setMode('explore'); announce('Explore mode.'); });
 
   // ---------- modes and sharing ----------

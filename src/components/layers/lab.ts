@@ -68,7 +68,7 @@ export function initLayers(root: HTMLElement) {
     revealBtn.hidden = done || p.tries < 2;
   }
   function showFeedback(kind: 'good' | 'miss', html: string) {
-    feedback.className = `rl-feedback ${kind}`;
+    feedback.className = `tool-feedback ${kind}`;
     feedback.innerHTML = html;
     feedback.hidden = false;
   }
@@ -217,7 +217,7 @@ export function initLayers(root: HTMLElement) {
       b.classList.toggle('right', b.dataset.bracketChoice === q.answer);
       b.classList.toggle('wrong', b.dataset.bracketChoice === choice && !right);
     }
-    bracketFeedback.className = `rl-feedback ${right ? 'good' : 'miss'}`;
+    bracketFeedback.className = `tool-feedback ${right ? 'good' : 'miss'}`;
     bracketFeedback.textContent = `${right ? 'Correct!' : 'Not quite.'} ${q.explain}`;
     bracketFeedback.hidden = false;
     if (fresh) {

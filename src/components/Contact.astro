@@ -1,0 +1,9 @@
+---
+// The contact at the top of a colored ground, drawn as geologists draw it: irregular where older rock was eroded
+// before the next layer settled, nearly straight where one layer follows the other.
+import { contactPath } from '../lib/units.mjs';
+interface Props { color: string; seed?: number; eroded?: boolean; line?: string }
+const { color, seed = 1, eroded = true, line = '#1a1a1a' } = Astro.props;
+const d = contactPath(seed, eroded);
+---
+<svg class="contact" viewBox="0 0 1600 28" preserveAspectRatio="none" aria-hidden="true"><path d={`${d}V28H0z`} fill={color} /><path d={d} fill="none" stroke={line} stroke-width="2" vector-effect="non-scaling-stroke" /></svg>

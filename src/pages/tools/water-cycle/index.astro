@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import WaterExplorer from '../../../components/water/WaterExplorer.astro';
+import LabBand from '../../../components/LabBand.astro';
+import LabAbout from '../../../components/LabAbout.astro';
 import ClassroomShare from '../../../components/ClassroomShare.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import Faq from '../../../components/Faq.astro';
@@ -51,18 +53,14 @@ const app = {
 };
 ---
 <Layout title={title} description={description} section="Water Cycle" crumbs={[['Water Cycle Explorer']]}>
-  <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Virtual lab · Water cycle</span>
-      <h1>Water Cycle Explorer</h1>
-      <p class="lede">Follow one water droplet through the ocean, the air, ice, rivers, soil, plants and groundwater. Choose its path or let chance decide, watch the years add up, and change the climate to see how Earth’s water responds.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/water-cycle/activity/">Printable water cycle worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
+  <LabBand slug="water-cycle" title="Water Cycle Explorer" worksheet="water cycle" url={url} />
+  <div class="lab-stage" data-unit="water-cycle">
     <WaterExplorer />
+  </div>
+  <div class="wrap" data-unit="water-cycle">
+    <LabAbout slug="water-cycle" kind="Virtual lab: water cycle">
+      <p class="lede">Follow one water droplet through the ocean, the air, ice, rivers, soil, plants and groundwater. Choose its path or let chance decide, watch the years add up, and change the climate to see how Earth’s water responds.</p>
+    </LabAbout>
 
     <section class="section" aria-labelledby="how">
       <div class="prose">
@@ -75,18 +73,18 @@ const app = {
       </ol>
     </section>
 
-    <section class="section prose" aria-labelledby="where" style="padding-top:0">
+    <section class="section prose" aria-labelledby="where">
       <h2 id="where">Where is Earth’s water?</h2>
       <p>Almost all of it, about <strong>{formatPct(pctOfAll('oceans'))}%</strong>, is salty ocean water. Only about <strong>{fmt(FRESH_PCT)}%</strong> is fresh, and most of that is out of easy reach: about {formatPct(pctOfFresh('ice'))}% is frozen in ice caps and glaciers and {formatPct(pctOfFresh('groundwater'))}% is underground. All the world’s rivers hold only about {grouped(RESERVOIR.rivers.km3)} km³, about {formatPct(pctOfAll('rivers'))}% of Earth’s water. The atmosphere holds about {fmt(RESERVOIR.atmosphere.km3 / RESERVOIR.rivers.km3, 0)} times as much as the rivers, yet still only about {formatPct(pctOfAll('atmosphere'))}%.</p>
       <p>Numbers that small don’t show up on an ordinary chart, so the explorer’s <em>Where is Earth’s water?</em> view uses zoom bars: each bar zooms in on the slivers of the one above, and says how many times bigger it is drawn. Try the <em>1-liter bottle</em> units: if all of Earth’s water filled a 1-liter bottle, the rivers would be about {formatPct(pctOfAll('rivers') * 10)} mL, far less than a single drop.</p>
     </section>
 
-    <section class="section" aria-labelledby="time" style="padding-top:0">
+    <section class="section" aria-labelledby="time">
       <div class="prose">
         <h2 id="time">How long does water stay in each place?</h2>
         <p>The average time water spends in a reservoir is its <strong>residence time</strong>. It depends on how big the reservoir is compared with how fast water flows in and out. The air holds little water and swaps it quickly, so a molecule stays only days. The ocean is enormous, so even though a lot evaporates every year, an average molecule waits thousands of years for its turn.</p>
       </div>
-      <div class="table-wrap wc-paths">
+      <div class="table-wrap wc-paths" tabindex="0" role="group" aria-label="Table">
         <table>
           <thead><tr><th scope="col">Place</th><th scope="col">Typical time</th><th scope="col">Ways out (today’s climate)</th></tr></thead>
           <tbody>
@@ -103,10 +101,10 @@ const app = {
       <p class="muted" style="margin-top:10px">Typical times from Pidwirny, <em>Fundamentals of Physical Geography</em> (2006), and, for living things, OpenStax <em>Biology 2e</em>. Where the source gives a range, the explorer uses the middle of it. The chances are rounded classroom values; the 77% chance of rain or snow landing on the ocean matches the global water budget of Trenberth and others (2007).</p>
     </section>
 
-    <section class="section prose" aria-labelledby="worked" style="padding-top:0">
+    <section class="section prose" aria-labelledby="worked">
       <h2 id="worked">Worked example: one round trip</h2>
       <p>A droplet evaporates from the ocean, falls as rain on land, soaks down into the groundwater, seeps into a river and flows back to the sea. How long does the trip take, and how likely is it?</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="group" aria-label="Table">
         <table>
           <thead><tr><th scope="col">Move</th><th scope="col">Leaves</th><th scope="col">How</th><th scope="col">Time there</th><th scope="col">Total so far</th></tr></thead>
           <tbody>
@@ -136,9 +134,8 @@ const app = {
     </section>
 
     <section class="section" aria-labelledby="activity">
-      <div class="featured">
+      <div class="classroom-block">
         <div>
-          <span class="eyebrow">For the classroom</span>
           <h2 id="activity">Water cycle journey activity</h2>
           <p>A one-page printable worksheet for {act.grade.toLowerCase()}, about {act.minutes} minutes: students follow one droplet with a shared chance code, record each place, process and typical time, then answer six questions about what drives each move, how long water stays, and where Earth’s water is.</p>
           <div class="page-actions">
@@ -156,7 +153,7 @@ const app = {
     <section class="section" aria-labelledby="paths" style="padding-bottom:0">
       <details class="wc-all-paths">
         <summary><h2 id="paths">Every path in this model</h2></summary>
-        <div class="table-wrap wc-paths">
+        <div class="table-wrap wc-paths" tabindex="0" role="group" aria-label="Table">
           <table>
             <thead><tr><th scope="col">From</th><th scope="col">Process</th><th scope="col">To</th><th scope="col">Chance today</th><th scope="col">Driven by</th></tr></thead>
             <tbody>

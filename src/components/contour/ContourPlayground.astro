@@ -2,6 +2,7 @@
 // The interactive Contour Map Playground. The server renders the default landscape (height tints, the
 // contour map and a cross-section) with the controls disabled; src/scripts/contour.ts switches them on,
 // draws the shaded relief and runs sculpting, overlays, cross-sections and Match & Read.
+import '../../styles/tool.css';
 import { createTerrain, profile, PRESETS, DEFAULT_PRESET } from '../../lib/terrain.mjs';
 import { mapSvg, tintSvg, profileSvg, describeProfile } from '../../lib/contour-svg.mjs';
 import { DEFAULT_STATE, DEFAULT_LINE, INTERVALS, SEA_RANGE } from '../../lib/contour-share.mjs';
@@ -26,37 +27,28 @@ const overlayInfo: [string, string, string][] = [
   ['vrule', 'V-rule', 'Where lines cross a river they bend into a V that points upstream. Arrows show the way the water flows: away from the point of the V.'],
 ];
 ---
-<section class="contour" id="playground" data-contour data-mode="sculpt" aria-label="Contour Map Playground">
-  <div class="finder-bar">
+<section class="tool contour" id="playground" data-contour data-mode="sculpt" aria-label="Contour Map Playground">
+  <div class="tool-bar">
     <div class="mode-switch" role="group" aria-label="Mode">
       <button type="button" data-mode-btn="sculpt" aria-pressed="true" disabled>Sculpt</button>
       <button type="button" data-mode-btn="challenge" aria-pressed="false" disabled>Match &amp; Read</button>
     </div>
-    <div class="finder-tools">
+    <div class="tool-group cm-tools" role="group" aria-label="Tool">
+      <span class="tool-label" aria-hidden="true">Tool</span>
+      <div class="mode-switch">{tools.map(([id, name]) => <button type="button" data-tool={id} aria-pressed={id === 'read' ? 'true' : 'false'} disabled>{name}</button>)}</div>
+    </div>
+    <div class="tool-set">
       <button type="button" class="btn small" data-copy-link disabled>Copy share link</button>
       <button type="button" class="btn small" data-reset disabled>Reset landscape</button>
     </div>
   </div>
-  <p class="cm-share-note">Share links keep the landscape and settings but not hand-sculpted changes, which stay saved in this browser until you press Reset landscape.</p>
-  <div class="note finder-note" data-note hidden></div>
-  <noscript><p class="note noscript-note">The playground needs JavaScript to sculpt and redraw. Below is the single hill as a contour map with a cross-section, and the guide underneath explains how to read it.</p></noscript>
+  <div class="note" data-note hidden></div>
+  <noscript><p class="note">The playground needs JavaScript to sculpt and redraw. Below is the single hill as a contour map with a cross-section, and the guide underneath explains how to read it.</p></noscript>
 
   <div class="cm-sculpt" data-sculpt>
-    <div class="cm-row">
-      <div class="cm-group" role="group" aria-label="Landscape">
-        <span class="cm-group-label" aria-hidden="true">Landscape</span>
-        {PRESETS.map(p => <button type="button" class="cm-chip" data-preset={p.id} aria-pressed={p.id === DEFAULT_PRESET ? 'true' : 'false'} disabled>{p.name}</button>)}
-      </div>
-    </div>
-    <div class="cm-row">
-      <div class="cm-group" role="group" aria-label="Tool">
-        <span class="cm-group-label" aria-hidden="true">Tool</span>
-        {tools.map(([id, name]) => <button type="button" class="cm-chip" data-tool={id} aria-pressed={id === 'read' ? 'true' : 'false'} disabled>{name}</button>)}
-      </div>
-      <div class="cm-brush-controls" data-brush-controls hidden>
-        <label class="cm-slider"><span>Brush size <output data-size-out>400 m</output></span><input type="range" min="150" max="1000" step="50" value="400" data-brush-size disabled /></label>
-        <label class="cm-slider"><span>Strength <output data-strength-out>5</output></span><input type="range" min="1" max="10" step="1" value="5" data-brush-strength disabled /></label>
-      </div>
+    <div class="cm-brush-controls" data-brush-controls hidden>
+      <label class="cm-slider"><span>Brush size <output data-size-out>400 m</output></span><input type="range" min="150" max="1000" step="50" value="400" data-brush-size disabled /></label>
+      <label class="cm-slider"><span>Strength <output data-strength-out>5</output></span><input type="range" min="1" max="10" step="1" value="5" data-brush-strength disabled /></label>
     </div>
 
     <div class="cm-split">
@@ -83,21 +75,25 @@ const overlayInfo: [string, string, string][] = [
         </div>
         <div class="cm-map-wrap" data-map-wrap set:html={map} />
         <figcaption class="cm-legend" aria-hidden="true">
-          <span class="cm-key"><svg width="22" height="10"><path d="M1 5h20" stroke="#9a6b3f" stroke-width="1.2" /></svg>Contour</span>
-          <span class="cm-key"><svg width="22" height="10"><path d="M1 5h20" stroke="#7d5230" stroke-width="2.4" /></svg>Index contour</span>
-          <span class="cm-key"><svg width="22" height="12"><path d="M1 3h20M5 3v6M11 3v6M17 3v6" stroke="#9a6b3f" stroke-width="1.2" fill="none" /></svg>Hollow</span>
-          <span class="cm-key"><svg width="22" height="10"><path d="M1 5h20" stroke="#3f7479" stroke-width="2.4" /></svg>Coastline</span>
-          <span class="cm-key"><svg width="22" height="10"><path d="M1 6c6-4 10 3 20-2" stroke="#2f7fa6" stroke-width="2.4" fill="none" /></svg>River</span>
+          <span class="cm-key"><svg width="22" height="10"><path d="M1 5h20" stroke="#8a5a2b" stroke-width="1.2" /></svg>Contour</span>
+          <span class="cm-key"><svg width="22" height="10"><path d="M1 5h20" stroke="#6b3f14" stroke-width="2.4" /></svg>Index contour</span>
+          <span class="cm-key"><svg width="22" height="12"><path d="M1 3h20M5 3v6M11 3v6M17 3v6" stroke="#8a5a2b" stroke-width="1.2" fill="none" /></svg>Hollow</span>
+          <span class="cm-key"><svg width="22" height="10"><path d="M1 5h20" stroke="#1d5f8f" stroke-width="2.4" /></svg>Coastline</span>
+          <span class="cm-key"><svg width="22" height="10"><path d="M1 6c6-4 10 3 20-2" stroke="#2e7fb8" stroke-width="2.4" fill="none" /></svg>River</span>
         </figcaption>
       </figure>
     </div>
     <p class="cm-readout" data-readout>Point at either view to read the elevation and slope.</p>
 
-    <div class="cm-row cm-settings">
+    <div class="cm-settings">
+      <div class="tool-group" role="group" aria-label="Landscape">
+        <span class="tool-label" aria-hidden="true">Landscape</span>
+        {PRESETS.map(p => <button type="button" class="chip" data-preset={p.id} aria-pressed={p.id === DEFAULT_PRESET ? 'true' : 'false'} disabled>{p.name}</button>)}
+      </div>
       <label class="cm-slider cm-sea"><span>Sea level <output data-sea-out>{sea} m</output></span><input type="range" min={SEA_RANGE[0]} max={SEA_RANGE[1]} step="10" value={sea} data-sea disabled /></label>
-      <div class="cm-group" role="group" aria-label="Contour interval">
-        <span class="cm-group-label" aria-hidden="true">Contour interval</span>
-        {INTERVALS.map(ci => <button type="button" class="cm-chip" data-interval={ci} aria-pressed={ci === interval ? 'true' : 'false'} disabled>{ci} m</button>)}
+      <div class="tool-group" role="group" aria-label="Contour interval">
+        <span class="tool-label" aria-hidden="true">Contour interval</span>
+        {INTERVALS.map(ci => <button type="button" class="chip" data-interval={ci} aria-pressed={ci === interval ? 'true' : 'false'} disabled>{ci} m</button>)}
       </div>
     </div>
 
@@ -138,6 +134,7 @@ const overlayInfo: [string, string, string][] = [
       <div class="cm-challenge-map" data-q-map></div>
     </div>
   </div>
+  <p class="cm-share-note">Share links keep the landscape and settings but not hand-sculpted changes, which stay saved in this browser until you press Reset landscape.</p>
   <p class="visually-hidden" aria-live="polite" data-live></p>
 </section>
 

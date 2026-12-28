@@ -213,7 +213,7 @@ export function initPlateMap(root: HTMLElement) {
     applyLayers();
     layout();
     qChoices.replaceChildren(...q.choices.map((choice: string) => {
-      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn pm-choice', textContent: choiceLabel(q, choice) });
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn tool-answer', textContent: choiceLabel(q, choice) });
       b.dataset.choice = choice;
       b.addEventListener('click', () => answer(choice));
       return b;
@@ -225,13 +225,13 @@ export function initPlateMap(root: HTMLElement) {
     quiz.answered = true;
     if (right) quiz.score++;
     root.classList.remove('pm-mystery');
-    for (const b of $$<HTMLButtonElement>('.pm-choice')) {
+    for (const b of $$<HTMLButtonElement>('.tool-answer')) {
       b.disabled = true;
       b.classList.toggle('right', b.dataset.choice === q.answer);
       b.classList.toggle('wrong', b.dataset.choice === choice && !right);
     }
     $('[data-q-score]').textContent = String(quiz.score);
-    qFeedback.className = `pm-feedback ${right ? 'good' : 'miss'}`;
+    qFeedback.className = `tool-feedback ${right ? 'good' : 'miss'}`;
     qFeedback.textContent = `${right ? 'Correct!' : 'Not quite.'} ${q.explain}`;
     qFeedback.hidden = false;
     qNext.textContent = quiz.index === CHALLENGE.length - 1 ? 'See my score' : 'Next question';
@@ -269,8 +269,7 @@ export function initPlateMap(root: HTMLElement) {
     root.dataset.mode = mode;
     root.classList.remove('pm-mystery');
     $('[data-challenge]').hidden = mode !== 'challenge';
-    $('[data-controls]').hidden = mode !== 'explore';
-    for (const panel of $$('[data-details]')) panel.hidden = mode !== 'explore';
+    for (const panel of $$('[data-controls], [data-details]')) panel.hidden = mode !== 'explore';
     $('.pm-figure').hidden = false;
     for (const b of $$<HTMLButtonElement>('[data-mode-btn]')) b.setAttribute('aria-pressed', String(b.dataset.modeBtn === mode));
     if (mode === 'challenge') { hint.hidden = true; restartQuiz(); return; }

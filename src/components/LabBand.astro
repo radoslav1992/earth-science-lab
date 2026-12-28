@@ -1,0 +1,17 @@
+---
+// The title band of a lab page: the H1 and the two teacher actions on one line, printed in the lab's map-unit color
+// (src/styles/units.css). The lab itself follows directly below. worksheet: the topic words in "Printable … worksheet".
+import ClassroomShare from './ClassroomShare.astro';
+interface Props { slug: string; title: string; worksheet: string; url: string }
+const { slug, title, worksheet, url } = Astro.props;
+---
+<div class="lab-band" data-unit={slug}>
+  <div class="lab-band-in">
+    <h1>{title}</h1>
+    <div class="lab-actions">
+      <a class="btn" href={`/tools/${slug}/activity/`}><span>Printable<span class="visually-hidden"> {worksheet}</span> worksheet</span></a>
+      <ClassroomShare url={url} />
+    </div>
+  </div>
+</div>
+<div class="lab-bed" data-unit={slug} aria-hidden="true"></div>

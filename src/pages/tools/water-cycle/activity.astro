@@ -21,17 +21,17 @@ const resource = {
 };
 ---
 <Layout title={`${act.title}: Free Worksheet for Students`} description={description} section="Water Cycle" crumbs={[['Water Cycle Explorer', '/tools/water-cycle/'], ['Classroom activity']]}>
-  <article class="worksheet">
+  <article class="worksheet" data-unit="water-cycle">
     <div class="breadcrumb no-print"><a href="/tools/water-cycle/">{act.toolName}</a> / Classroom activity</div>
     <header class="worksheet-head">
       <div>
-        <span class="eyebrow">Student activity · {act.grade} · about {act.minutes} minutes</span>
+        <p class="worksheet-kind">Student activity for {act.grade.toLowerCase()}, about {act.minutes} minutes</p>
         <h1>{act.title}</h1>
       </div>
       <div class="name-lines" aria-hidden="true"><span>Name</span><span>Class</span><span>Date</span></div>
     </header>
     <p class="worksheet-goal"><strong>Goal:</strong> {act.goal}</p>
-    <p class="worksheet-meta">Open the explorer at <strong>earthsciencelab.org/tools/water-cycle/</strong> · Connects to NGSS {act.standards.join(', ')}</p>
+    <p class="worksheet-meta">Open the explorer at <strong>earthsciencelab.org/tools/water-cycle/</strong>. Connects to NGSS {act.standards.join(', ')}</p>
     <div class="page-actions no-print">
       <button class="btn primary" type="button" data-print>Print worksheet</button>
       <a class="btn" href="/tools/water-cycle/">Open the {act.toolName}</a>
@@ -45,7 +45,7 @@ const resource = {
     <ol class="questions">
       {act.questions.map(q => <li><p>{q.q}</p><div class="write-lines" aria-hidden="true">{Array.from({ length: q.lines }, () => <span />)}</div></li>)}
     </ol>
-    <p class="worksheet-foot">Free from Earth Science Lab · earthsciencelab.org<span class="no-print"> · {act.standards.map(code => `${code}: ${standards[code]}`).join(' ')}</span></p>
+    <p class="worksheet-foot">Free from Earth Science Lab, earthsciencelab.org<span class="no-print">. {act.standards.map(code => `${code}: ${standards[code]}`).join(' ')}</span></p>
   </article>
   <script type="application/ld+json" set:html={JSON.stringify(resource)} />
 </Layout>

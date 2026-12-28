@@ -2,6 +2,7 @@
 // Travel-time graph for the model's P and S waves. The S–P lag at any distance is the vertical gap
 // between the two lines, so a measured lag can be turned into a distance by finding where the gap fits.
 // The finder adds one bar per measured station inside [data-graph-marks].
+import '../styles/epicenter.css';
 import { VP, VS } from '../lib/seismology.mjs';
 import { GRAPH as g, graphX as x, graphY as y } from '../lib/seismogram.mjs';
 
@@ -21,14 +22,14 @@ const { interactive = false } = Astro.props;
   <text transform={`translate(13 ${(g.top + g.bottom) / 2}) rotate(-90)`} text-anchor="middle">Travel time (s)</text>
   <line class="curve-s" x1={x(0)} y1={y(0)} x2={x(g.maxKm)} y2={y(g.maxKm / VS)} />
   <line class="curve-p" x1={x(0)} y1={y(0)} x2={x(g.maxKm)} y2={y(g.maxKm / VP)} />
-  <text class="curve-label" x={x(400)} y={y(400 / VS + 10)} text-anchor="end" style="fill:#a34722">S wave</text>
-  <text class="curve-label" x={x(520)} y={y(520 / VP - 14)} style="fill:#1f5f66">P wave</text>
+  <text class="curve-label s" x={x(400)} y={y(400 / VS + 10)} text-anchor="end">S wave</text>
+  <text class="curve-label p" x={x(520)} y={y(520 / VP - 14)}>P wave</text>
   <g data-graph-marks>
     {!interactive && (
       <g>
-        <line x1={x(example)} y1={y(example / VP)} x2={x(example)} y2={y(example / VS)} stroke="#2a2724" stroke-width="2.5" />
-        <text x={x(example) + 6} y={y(example / VP - 12)} style="fill:#2a2724;font-weight:700">S–P lag {Math.round(example / VS - example / VP)} s</text>
-        <text x={x(example) + 6} y={y(example / VP - 22)} style="fill:#2a2724">at {example} km</text>
+        <line x1={x(example)} y1={y(example / VP)} x2={x(example)} y2={y(example / VS)} stroke="#1a1a1a" stroke-width="2.5" />
+        <text x={x(example) + 6} y={y(example / VP - 12)} style="fill:#1a1a1a;font-weight:700">S–P lag {Math.round(example / VS - example / VP)} s</text>
+        <text x={x(example) + 6} y={y(example / VP - 22)} style="fill:#1a1a1a">at {example} km</text>
       </g>
     )}
   </g>

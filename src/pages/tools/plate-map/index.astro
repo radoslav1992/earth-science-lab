@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import PlateMapLab from '../../../components/platemap/PlateMapLab.astro';
+import LabBand from '../../../components/LabBand.astro';
+import LabAbout from '../../../components/LabAbout.astro';
 import ClassroomShare from '../../../components/ClassroomShare.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import Faq from '../../../components/Faq.astro';
@@ -75,19 +77,15 @@ const app = {
 };
 ---
 <Layout title={title} description={description} section="Plate Map" crumbs={[['Plate Boundaries Map']]}>
-  <noscript slot="head"><style is:inline>.pm-hint { display: none; } .pm .pm-quakes, .pm .pm-volcanoes { display: inline !important; }</style></noscript>
-  <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Interactive map · Plate tectonics</span>
-      <h1>Plate Boundaries Map: interactive map of tectonic plates</h1>
-      <p class="lede">This interactive map shows Earth’s major tectonic plates and the boundaries between them, colored by type: divergent, convergent and transform. Switch on earthquakes and volcanoes to see how closely both follow the plate boundaries, then zoom in to the Ring of Fire, the Mid-Atlantic Ridge, the East African Rift or the Himalaya.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/plate-map/activity/">Printable plate boundaries map worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
+  <noscript slot="head"><style is:inline>.tool-hint { display: none; } .pm .pm-quakes, .pm .pm-volcanoes { display: inline !important; }</style></noscript>
+  <LabBand slug="plate-map" title="Plate Boundaries Map: interactive map of tectonic plates" worksheet="plate boundaries map" url={url} />
+  <div class="lab-stage" data-unit="plate-map">
     <PlateMapLab />
+  </div>
+  <div class="wrap" data-unit="plate-map">
+    <LabAbout slug="plate-map" kind="Interactive map: plate tectonics">
+      <p class="lede">This interactive map shows Earth’s major tectonic plates and the boundaries between them, colored by type: divergent, convergent and transform. Switch on earthquakes and volcanoes to see how closely both follow the plate boundaries, then zoom in to the Ring of Fire, the Mid-Atlantic Ridge, the East African Rift or the Himalaya.</p>
+    </LabAbout>
 
     <section class="section prose" aria-labelledby="how">
       <h2 id="how">How to use the map</h2>
@@ -100,10 +98,10 @@ const app = {
       <p>For a slice down through each kind of boundary, with the plates moving, open the <a href="/tools/plate-tectonics/">Plate Tectonics Explorer</a>. Every boundary’s details link to its matching cross-section there.</p>
     </section>
 
-    <section class="section pm-table" aria-labelledby="types" style="padding-top:0">
+    <section class="section pm-table" aria-labelledby="types">
       <h2 id="types">The three types of plate boundaries on the map</h2>
       <p class="prose">Boundaries are named for how the two plates move. That motion decides what happens to the crust, and what the boundary looks like in a cross-section.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="group" aria-label="Table">
         <table>
           <thead><tr><th scope="col">Boundary type</th><th scope="col">The plates</th><th scope="col">Crust</th><th scope="col">Examples on the map</th><th scope="col">See it in cross-section</th></tr></thead>
           <tbody>
@@ -122,7 +120,7 @@ const app = {
       <p class="muted" style="margin-top:10px">The map draws {BOUNDARIES.length} boundary lines between {PLATES.length} named plates: {typeRows.map(row => `${row.count} ${row.type}`).join(', ')}, and {boundariesOfType('zone').length} wide boundary zones.</p>
     </section>
 
-    <section class="section prose" aria-labelledby="pattern" style="padding-top:0">
+    <section class="section prose" aria-labelledby="pattern">
       <h2 id="pattern">Earthquakes and volcanoes line up along plate boundaries</h2>
       <p>If earthquakes and volcanoes could happen anywhere, they would be scattered evenly across the map. They are not. They form narrow belts, and the belts are the plate boundaries. This pattern was one of the main pieces of evidence for plate tectonics in the 1960s.</p>
       <p>The map shows {QUAKES.length} large or well-known earthquakes and {VOLCANOES.length} well-known volcanoes. {e.quakes.near === e.quakes.total ? `All ${e.quakes.total} earthquakes` : `${e.quakes.near} of the ${e.quakes.total} earthquakes`} lie within {QUAKE_NEAR_KM} km of a boundary line. {e.volcanoes.near} of the {e.volcanoes.total} volcanoes lie within {VOLCANO_NEAR_KM} km of a boundary where plates move apart or together. None belongs to a transform boundary. The other {hotspots.length} are hotspot volcanoes: {hotspots.map(v => v.name).join(', ')}.</p>
@@ -130,12 +128,12 @@ const app = {
       {patterns.map(region => (
         <Fragment>
           <h3>{region.name}</h3>
-          <p>{region.text} <a href={viewLink(region.id, all)}>Open the map at the {region.name} →</a></p>
+          <p>{region.text} <a href={viewLink(region.id, all)}>Open the map at the {region.name}</a></p>
         </Fragment>
       ))}
     </section>
 
-    <section class="section prose" aria-labelledby="worked" style="padding-top:0">
+    <section class="section prose" aria-labelledby="worked">
       <h2 id="worked">Worked example: read a boundary from the map</h2>
       <p>What kind of plate boundary runs along the west coast of South America, and how can you tell from the map alone?</p>
       <ol>
@@ -146,9 +144,9 @@ const app = {
       </ol>
     </section>
 
-    <section class="section pm-table" aria-labelledby="plates" style="padding-top:0">
+    <section class="section pm-table" aria-labelledby="plates">
       <h2 id="plates">The plates on the map</h2>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="group" aria-label="Table">
         <table>
           <thead><tr><th scope="col">Plate</th><th scope="col">What it is</th><th scope="col">Neighbors on this map</th></tr></thead>
           <tbody>
@@ -183,9 +181,8 @@ const app = {
     </section>
 
     <section class="section" aria-labelledby="activity">
-      <div class="featured">
+      <div class="classroom-block">
         <div>
-          <span class="eyebrow">For the classroom</span>
           <h2 id="activity">Plate boundaries map activity</h2>
           <p>A one-page printable worksheet for grades 6–10, about 15 minutes: students zoom to five boundaries, record each one’s type, plates, largest earthquake and volcanoes, and explain why two of them have no volcanoes.</p>
           <div class="page-actions">
@@ -200,7 +197,7 @@ const app = {
       </div>
     </section>
 
-    <section class="section prose" aria-labelledby="related" style="padding-top:0">
+    <section class="section prose" aria-labelledby="related">
       <h2 id="related">Related labs</h2>
       <p>The map shows where the boundaries are. The <a href="/tools/plate-tectonics/">Plate Tectonics Explorer</a> shows what happens at each one, in animated cross-sections with earthquake depths and volcanoes. To see how scientists locate an earthquake in the first place, try the <a href="/tools/earthquake-epicenter/">Earthquake Epicenter Finder</a>.</p>
     </section>

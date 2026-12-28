@@ -9,15 +9,14 @@ const consentNeeded = analytics || anyAds;
 // The teacher plan waitlist (an optional form on /teachers/) is the one place that asks for an email address. While it
 // is not configured, nothing on the site does, and this page says so.
 const waitlist = waitlistConfig(import.meta.env).enabled;
-const updated = waitlist ? 'November 19, 2026' : 'October 26, 2026';
+const updated = 'December 28, 2026';
 const description = waitlist
   ? 'How Earth Science Lab handles your data: no accounts, nothing collected from students, an optional teacher waitlist, anonymous analytics and browser storage.'
   : 'How Earth Science Lab handles your data: no accounts, no personal details, optional anonymous analytics with a cookie choice, and what is kept in your browser.';
 ---
 <Layout title="Privacy Policy" description={description} section="" crumbs={[['Privacy policy']]}>
-  <div class="wrap prose">
-    <div class="page-intro">
-      <span class="eyebrow">Privacy</span>
+  <div class="wrap">
+    <div class="page-head">
       <h1>Privacy policy</h1>
       {waitlist ? (
         <p class="lede">Earth Science Lab is built for students. We don’t have accounts, students are never asked for names or email addresses, and the labs save nothing about who you are. The only thing that asks for an email address is the optional teacher plan waitlist for teachers.</p>
@@ -26,6 +25,7 @@ const description = waitlist
       )}
       <p class="muted">Last updated {updated}.</p>
     </div>
+    <div class="prose">
 
     <h2>No accounts, no personal details</h2>
     <p>You can use every lab, worksheet and answer key without signing up. The labs run in your browser; your readings, circles and guesses are not sent to us. A shared lab link (Copy share link) carries only the lab’s settings, such as the mode and a challenge number.</p>
@@ -54,7 +54,7 @@ const description = waitlist
 
     <h2>What is stored in your browser</h2>
     <p>The site may keep up to {waitlist ? 'four' : 'three'} small values in your browser’s local storage. They stay on your device and are never sent to us.</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="group" aria-label="Table">
       <table>
         <thead><tr><th scope="col">Key</th><th scope="col">What it is for</th><th scope="col">How long</th></tr></thead>
         <tbody>
@@ -75,7 +75,7 @@ const description = waitlist
     )}
 
     <h2>Fonts and hosting</h2>
-    <p>The site is served by Cloudflare, which processes standard request data (such as IP addresses) to deliver and protect the site. Text is set in fonts loaded from Google Fonts, which receives your IP address when the fonts are downloaded.</p>
+    <p>The site is served by Cloudflare, which processes standard request data (such as IP addresses) to deliver and protect the site. The fonts are part of the site and come from the same server, so no font service sees your visit.</p>
 
     <h2>Children</h2>
     {waitlist ? (
@@ -86,5 +86,6 @@ const description = waitlist
 
     <h2>Contact</h2>
     <p>Questions about privacy: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+    </div>
   </div>
 </Layout>

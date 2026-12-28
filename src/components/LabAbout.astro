@@ -1,0 +1,12 @@
+---
+// What the lab is and what students do in it, right below the lab. The slot holds the introduction.
+interface Props { slug: string; kind: string }
+const { slug, kind } = Astro.props;
+---
+<div class="lab-about">
+  <span class="swatch" data-unit={slug} aria-hidden="true"></span>
+  <div>
+    <p class="lab-kind">{kind}</p>
+    <slot />
+  </div>
+</div>

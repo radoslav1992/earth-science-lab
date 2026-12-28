@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import LayersLab from '../../../components/layers/LayersLab.astro';
+import LabBand from '../../../components/LabBand.astro';
+import LabAbout from '../../../components/LabAbout.astro';
 import ClassroomShare from '../../../components/ClassroomShare.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import Faq from '../../../components/Faq.astro';
@@ -73,19 +75,15 @@ const app = {
 };
 ---
 <Layout title={title} description={description} section="Rock Layers" crumbs={[['Rock Layers Lab']]}>
-  <noscript slot="head"><style is:inline>.rl-hint { display: none; }</style></noscript>
-  <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Virtual lab · Geologic time</span>
-      <h1>Rock Layers Lab: relative and radiometric dating</h1>
-      <p class="lede">In this rock layers lab you read a cross-section of rock layers and put its events in order, using relative dating. Then you use radiometric dating: choose an isotope, set the time or the amount of parent isotope left, and see the decay curve and the age.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/rock-layers/activity/">Printable relative and radiometric dating worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
+  <noscript slot="head"><style is:inline>.tool-hint { display: none; }</style></noscript>
+  <LabBand slug="rock-layers" title="Rock Layers Lab: relative and radiometric dating" worksheet="relative and radiometric dating" url={url} />
+  <div class="lab-stage" data-unit="rock-layers">
     <LayersLab />
+  </div>
+  <div class="wrap" data-unit="rock-layers">
+    <LabAbout slug="rock-layers" kind="Virtual lab: geologic time">
+      <p class="lede">In this rock layers lab you read a cross-section of rock layers and put its events in order, using relative dating. Then you use radiometric dating: choose an isotope, set the time or the amount of parent isotope left, and see the decay curve and the age.</p>
+    </LabAbout>
 
     <section class="section prose" aria-labelledby="how">
       <h2 id="how">How to use the lab</h2>
@@ -97,7 +95,7 @@ const app = {
       <p>The cross-sections get harder, from a simple stack of layers to one with tilting, an erosion surface, a fault and a dike. <em>Copy share link</em> gives a link that opens the same cross-section or the same decay settings.</p>
     </section>
 
-    <section class="section" aria-labelledby="relative" style="padding-top:0">
+    <section class="section" aria-labelledby="relative">
       <div class="prose">
         <h2 id="relative">Relative dating: five rules for reading rock layers</h2>
         <p>Relative dating tells you the order in which things happened, not how many years ago. Geologists use a few simple rules, most of them worked out in the 1600s and 1700s:</p>
@@ -119,7 +117,7 @@ const app = {
       </div>
     </section>
 
-    <section class="section prose" aria-labelledby="radiometric" style="padding-top:0">
+    <section class="section prose" aria-labelledby="radiometric">
       <h2 id="radiometric">Radiometric dating: half-life and age</h2>
       <p>Some atoms are unstable. A <strong>parent isotope</strong> decays into a <strong>daughter isotope</strong> at a rate that heat, pressure and chemistry do not change. The <strong>half-life</strong> is the time it takes for half of the parent atoms to decay. After one half-life 50% of the parent is left, after two 25%, after three 12.5%, and so on.</p>
       <p class="formula">fraction of parent left = (½)<sup>time ÷ half-life</sup></p>
@@ -136,10 +134,10 @@ const app = {
       <p>Try both in part 2 of the lab: choose the isotope pair and type the percentage of parent left.</p>
     </section>
 
-    <section class="section rl-table" aria-labelledby="methods" style="padding-top:0">
+    <section class="section rl-table" aria-labelledby="methods">
       <h2 id="methods">Which dating method suits which material?</h2>
       <p class="prose">A method works only if the sample holds the parent isotope, and only for ages where both parent and daughter can be measured. If the sample is too young, too little daughter has formed. If it is too old, too little parent is left. The ranges are rough: they depend on the sample and the instruments, and textbooks give different limits.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="group" aria-label="Table">
         <table>
           <thead><tr><th scope="col">Parent → daughter</th><th scope="col">Half-life</th><th scope="col">What it dates</th><th scope="col">Useful for ages of roughly</th></tr></thead>
           <tbody>
@@ -156,14 +154,14 @@ const app = {
       </div>
     </section>
 
-    <section class="section prose" aria-labelledby="carbon" style="padding-top:0">
+    <section class="section prose" aria-labelledby="carbon">
       <h2 id="carbon">Why carbon-14 cannot date rocks millions of years old</h2>
       <p>Carbon-14 decays fast: its half-life is {fmtYears(c14.halfLife)}. After ten half-lives, which is {fmtYears(tenHalfLives)}, less than {fmtPercent(Math.ceil(leftAfterTen * 10) / 10)}% of it is left. That is about the limit of what a lab can measure, so radiocarbon dating works back to roughly {fmtYears(c14.range[1])}.</p>
       <p>One million years is about {Math.round(millionHalfLives)} half-lives of carbon-14. The fraction left would be 1 divided by a number with {zeros} zeros. A gram of carbon from a living thing holds roughly {(C14_ATOMS_PER_GRAM / 1e9).toFixed(0)} billion carbon-14 atoms, and after {lastAtomHalfLives} half-lives (about {fmtYears(Math.round(lastAtomYears / 1000) * 1000)}) fewer than one of them would be left on average. So there is nothing to measure in anything millions of years old.</p>
       <p>There is a second reason. Carbon-14 dates things that were once alive, because living things take it in from the air. Most rock was never alive. For old rocks geologists use parents that decay very slowly: since Earth formed, {fmtYears(EARTH_AGE_YEARS)} ago, about {fmtPercent(Math.round(earthLeft(u238)))}% of its uranium-238 and {fmtPercent(Math.round(earthLeft(rb87)))}% of its rubidium-87 are still left.</p>
     </section>
 
-    <section class="section prose" aria-labelledby="bracket" style="padding-top:0">
+    <section class="section prose" aria-labelledby="bracket">
       <h2 id="bracket">Putting the two together: bracketing an age</h2>
       <p>Radiometric dating works best on igneous rocks, because their minerals form when the magma, lava or ash cools, and that starts the clock. A sedimentary rock is made of grains worn from older rocks, so its grains are older than the layer itself.</p>
       <p>The answer is to combine the two kinds of dating. In the lab’s first cross-section, {name(bq.target)} lies above {name(bq.older)} and below {name(bq.younger)}. Zircon crystals date the lower ash bed at {fmtMyr(oldAge)} million years and the upper one at {fmtMyr(youngAge)} million years. By superposition, {name(bq.target)} is younger than the first and older than the second, so it was laid down between {fmtMyr(youngAge)} and {fmtMyr(oldAge)} million years ago.</p>
@@ -188,9 +186,8 @@ const app = {
     </section>
 
     <section class="section" aria-labelledby="activity">
-      <div class="featured">
+      <div class="classroom-block">
         <div>
-          <span class="eyebrow">For the classroom</span>
           <h2 id="activity">Relative and radiometric dating activity</h2>
           <p>A one-page printable worksheet for grades 6–10, about 15 minutes: students fill in a half-life table with the decay model, put two cross-sections in order, and use two dated ash beds to bracket the age of a layer.</p>
           <div class="page-actions">
@@ -205,7 +202,7 @@ const app = {
       </div>
     </section>
 
-    <section class="section prose" aria-labelledby="related" style="padding-top:0">
+    <section class="section prose" aria-labelledby="related">
       <h2 id="related">Related labs</h2>
       <p>See how sandstone, shale, granite and basalt form in the <a href="/tools/rock-cycle/">Rock Cycle Builder</a>. Faults and volcanoes happen where plates meet: explore them in the <a href="/tools/plate-tectonics/">Plate Tectonics Explorer</a>.</p>
     </section>

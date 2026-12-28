@@ -2,6 +2,7 @@
 // The interactive Rock Cycle Builder. The server draws the default start (granite) with its controls
 // disabled; ./builder.ts switches them on, applies processes, animates the rock's move through the
 // cross-section and runs Challenge mode.
+import '../../styles/tool.css';
 import './rock.css';
 import {
   PROCESSES, OPTIONS, START_IDS, MATERIALS, FAMILY_NAMES, PLACES, DEFAULT_START, CHALLENGE,
@@ -28,10 +29,10 @@ const ICONS: Record<string, string> = {
 };
 const now = MATERIALS[start.id];
 ---
-<section class="rk" id="builder" data-rock data-mode="explore" aria-label="Rock Cycle Builder">
-  <div class="rk-bar">
+<section class="tool rk" id="builder" data-rock data-mode="explore" aria-label="Rock Cycle Builder">
+  <div class="tool-bar">
     <label class="rk-start">
-      <span class="rk-group-label">Start from</span>
+      <span class="tool-label">Start from</span>
       <select data-start disabled>
         {groups.map(([family, label]) => (
           <optgroup label={label}>
@@ -40,7 +41,7 @@ const now = MATERIALS[start.id];
         ))}
       </select>
     </label>
-    <div class="rk-tools">
+    <div class="tool-set">
       <div class="mode-switch" role="group" aria-label="Mode">
         <button type="button" data-mode-btn="explore" aria-pressed="true" disabled>Explore</button>
         <button type="button" data-mode-btn="challenge" aria-pressed="false" disabled>Challenge</button>
@@ -48,23 +49,22 @@ const now = MATERIALS[start.id];
       <button type="button" class="btn small" data-copy-link disabled>Copy share link</button>
     </div>
   </div>
-  <p class="rk-hint" data-hint><strong>New here?</strong> Granite formed deep underground. Press a process to change it: try <em>Uplift and exposure</em>, then <em>Weathering and erosion</em>. Dashed options can’t happen yet; press one to find out why.</p>
-  <div class="note rk-note" data-note hidden></div>
-  <noscript><p class="note rk-noscript">The builder needs JavaScript to change rocks. Below it, every rock has a card, and a table shows where each process happens and how hot it gets.</p></noscript>
+  <div class="note" data-note hidden></div>
+  <noscript><p class="note">The builder needs JavaScript to change rocks. Below it, every rock has a card, and a table shows where each process happens and how hot it gets.</p></noscript>
 
   <div class="rk-challenge" data-challenge hidden>
     <div class="challenge-bar">
       <span>Question <strong data-q-num>1</strong> of <span data-q-total>{CHALLENGE.length}</span></span>
       <span>Score <strong data-q-score>0</strong></span>
     </div>
-    <div class="rk-panel rk-q" data-q>
+    <div class="tool-panel rk-q" data-q>
       <div class="rk-q-show" data-q-show hidden></div>
       <div class="rk-q-body">
         <p class="rk-q-prompt" data-q-prompt></p>
         <p class="rk-q-help" data-q-help hidden></p>
         <p class="rk-q-progress" data-q-progress hidden></p>
         <div class="rk-choices" role="group" aria-label="Answer choices" data-q-choices></div>
-        <div class="rk-feedback" data-q-feedback hidden tabindex="-1"></div>
+        <div class="tool-feedback" data-q-feedback hidden tabindex="-1"></div>
         <div class="rk-q-actions">
           <button type="button" class="btn small" data-q-skip hidden>Skip: show me a route</button>
           <button type="button" class="btn small" data-q-route hidden>Show a shortest route</button>
@@ -72,8 +72,8 @@ const now = MATERIALS[start.id];
         </div>
       </div>
     </div>
-    <div class="rk-panel rk-done" data-q-done hidden tabindex="-1">
-      <p class="rk-done-score" data-q-final></p>
+    <div class="tool-panel rk-done" data-q-done hidden tabindex="-1">
+      <p class="tool-score" data-q-final></p>
       <p data-q-message></p>
       <div class="page-actions">
         <button type="button" class="btn primary" data-q-restart>Try again</button>
@@ -84,7 +84,7 @@ const now = MATERIALS[start.id];
 
   <div class="rk-grid" data-builder>
     <div class="rk-col rk-col-main">
-      <figure class="rk-panel rk-where">
+      <figure class="tool-panel rk-where">
         <figcaption class="rk-panel-head">
           <h3>Where it happens</h3>
           <label class="toggle"><input type="checkbox" data-labels checked disabled /> Labels</label>
@@ -93,28 +93,7 @@ const now = MATERIALS[start.id];
         <p class="rk-fig-note">Depths follow the scale on the left. Mountains and the volcano are drawn much taller than they really are.</p>
       </figure>
 
-      <div class="rk-panel rk-procs">
-        <div class="rk-now" data-now>
-          <span class="rk-now-art" aria-hidden="true" set:html={swatchSvg(start.id, { className: 'rk-mini', label: '' })} />
-          <span class="rk-now-text"><span class="rk-now-label">Now:</span> <strong data-now-name>{now.name}</strong>, <span data-now-where>{PLACES[start.place].short}</span>. <span class="rk-now-count" data-now-count>{possible} of {PROCESSES.length} processes can happen.</span></span>
-        </div>
-        <div class="rk-proc-grid">
-          {PROCESSES.map(p => (
-            <div class={`rk-proc rk-proc-${p.id}`} role="group" aria-labelledby={`rk-proc-${p.id}`} data-proc={p.id}>
-              <h4 class="rk-proc-name" id={`rk-proc-${p.id}`}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={ICONS[p.id]} /></svg>{p.name}</h4>
-              <p class="rk-proc-blurb">{p.blurb}</p>
-              <div class="rk-opts">
-                {OPTIONS.filter(o => o.process === p.id).map(o => (
-                  <button type="button" class:list={['rk-opt', { ok: avail[o.code].ok }]} data-code={o.code} aria-disabled={String(!avail[o.code].ok)} disabled>{o.label}</button>
-                ))}
-              </div>
-              <p class="rk-why" data-why hidden></p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div class="rk-panel rk-journey">
+      <div class="tool-panel rk-journey">
         <div class="rk-panel-head">
           <h3>Rock journey</h3>
           <span class="rk-steps" data-steps>0 steps</span>
@@ -127,13 +106,35 @@ const now = MATERIALS[start.id];
       </div>
     </div>
 
+    <div class="tool-panel rk-procs">
+      <div class="rk-now" data-now>
+        <span class="rk-now-art" aria-hidden="true" set:html={swatchSvg(start.id, { className: 'rk-mini', label: '' })} />
+        <span class="rk-now-text"><span class="rk-now-label">Now:</span> <strong data-now-name>{now.name}</strong>, <span data-now-where>{PLACES[start.place].short}</span>. <span class="rk-now-count" data-now-count>{possible} of {PROCESSES.length} processes can happen.</span></span>
+      </div>
+      <p class="tool-hint" data-hint><strong>New here?</strong> Granite formed deep underground. Press a process to change it: try <em>Uplift and exposure</em>, then <em>Weathering and erosion</em>. Dashed options can’t happen yet; press one to find out why.</p>
+      <div class="rk-proc-grid">
+        {PROCESSES.map(p => (
+          <div class={`rk-proc rk-proc-${p.id}`} role="group" aria-labelledby={`rk-proc-${p.id}`} data-proc={p.id}>
+            <h4 class="rk-proc-name" id={`rk-proc-${p.id}`}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={ICONS[p.id]} /></svg>{p.name}</h4>
+            <p class="rk-proc-blurb">{p.blurb}</p>
+            <div class="rk-opts">
+              {OPTIONS.filter(o => o.process === p.id).map(o => (
+                <button type="button" class:list={['rk-opt', { ok: avail[o.code].ok }]} data-code={o.code} aria-disabled={String(!avail[o.code].ok)} disabled>{o.label}</button>
+              ))}
+            </div>
+            <p class="rk-why" data-why hidden></p>
+          </div>
+        ))}
+      </div>
+    </div>
+
     <div class="rk-col rk-col-side">
-      <article class="rk-panel rk-card" aria-label="Rock card" data-card set:html={cardHtml(start)} />
-      <div class="rk-panel rk-conditions" data-conditions set:html={conditionsHtml(startConditions(start), { start: true })} />
-      <figure class="rk-panel rk-cycle">
+      <article class="tool-panel rk-card" aria-label="Rock card" data-card set:html={cardHtml(start)} />
+      <div class="tool-panel rk-conditions" data-conditions set:html={conditionsHtml(startConditions(start), { start: true })} />
+      <figure class="tool-panel rk-cycle">
         <figcaption class="rk-panel-head"><h3>On the rock cycle</h3></figcaption>
         <svg class="cy" viewBox={`0 0 ${CYCLE_VIEW.width} ${CYCLE_VIEW.height}`} role="img" aria-label={describeCycle(states)} data-cycle set:html={cycleSvg(states)} />
-        <p class="rk-fig-note">Solid arrows: the loop in most textbooks. Dashed arrows: shortcuts. Orange arrows: your journey, with how many times you took each.</p>
+        <p class="rk-fig-note">Solid arrows: the loop in most textbooks. Dashed arrows: shortcuts. Red arrows: your journey, with how many times you took each.</p>
       </figure>
     </div>
   </div>

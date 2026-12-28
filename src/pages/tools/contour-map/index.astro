@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import ContourPlayground from '../../../components/contour/ContourPlayground.astro';
+import LabBand from '../../../components/LabBand.astro';
+import LabAbout from '../../../components/LabAbout.astro';
 import ClassroomShare from '../../../components/ClassroomShare.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import Faq from '../../../components/Faq.astro';
@@ -60,18 +62,14 @@ const app = {
 };
 ---
 <Layout title={title} description={description} section="Contour Maps" crumbs={[['Contour Map Playground']]}>
-  <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Virtual lab · Maps and landforms</span>
-      <h1>Contour Map Playground</h1>
-      <p class="lede">Shape a landscape and watch its topographic map draw itself alongside. Raise hills, carve valleys, flood the land with the sea, and slice a cross-section to see the shape the lines describe. Then get some contour map practice with {CHALLENGE_COUNT} Match &amp; Read questions.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/contour-map/activity/">Printable contour map worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
+  <LabBand slug="contour-map" title="Contour Map Playground" worksheet="contour map" url={url} />
+  <div class="lab-stage" data-unit="contour-map">
     <ContourPlayground />
+  </div>
+  <div class="wrap" data-unit="contour-map">
+    <LabAbout slug="contour-map" kind="Virtual lab: maps and landforms">
+      <p class="lede">Shape a landscape and watch its topographic map draw itself alongside. Raise hills, carve valleys, flood the land with the sea, and slice a cross-section to see the shape the lines describe. Then get some contour map practice with {CHALLENGE_COUNT} Match &amp; Read questions.</p>
+    </LabAbout>
 
     <section class="section" aria-labelledby="how-to">
       <div class="prose">
@@ -88,7 +86,7 @@ const app = {
           <li><strong>Ridges and valleys.</strong> Lines bend into U or V shapes in both. If the point of the bend aims toward lower numbers (downhill), it is a ridge; if it aims toward higher numbers (uphill), it is a valley.</li>
         </ol>
       </div>
-      <div class="grid-3 cm-figures">
+      <div class="compare cm-figures">
         {figures.map(f => <figure class="cm-figure"><Fragment set:html={f.svg} /><figcaption>{f.caption}</figcaption></figure>)}
       </div>
     </section>
@@ -106,7 +104,7 @@ const app = {
           <p>Due east of the summit, the 400 m line and the 300 m line are about {Math.round(run / 10) * 10} m apart on the ground (use the scale bar). The slope is rise ÷ run = 100 ÷ {Math.round(run / 10) * 10} ≈ {grade.toFixed(2)}, a {Math.round(grade * 100)}% grade or about {Math.round(degrees)}°. A road that steep would be very hard to cycle up.</p>
           <p>Slope as rise over run is the same idea as the slope of a line in math: see <a href="https://geometrylab.net/learn/slope-and-lines/">slope and lines on Geometry Lab</a>.</p>
         </div>
-        <figure class="hero-art cm-figure">
+        <figure class="cm-figure">
           <Fragment set:html={worked} />
           <figcaption>Point Q, and two dots on the 400 m and 300 m lines due east of the summit, used to measure the slope.</figcaption>
         </figure>
@@ -129,9 +127,8 @@ const app = {
     </section>
 
     <section class="section" aria-labelledby="activity">
-      <div class="featured">
+      <div class="classroom-block">
         <div>
-          <span class="eyebrow">For the classroom</span>
           <h2 id="activity">Contour map activity</h2>
           <p>A one-page printable worksheet for grades 6–10, about 15 minutes: a printed contour map of a river valley, a table of elevations and six questions, from the contour interval to sketching a cross-section.</p>
           <div class="page-actions">
