@@ -67,7 +67,7 @@ const itemList = {
             <div class="lab-body">
               <h2><a href={`/tools/${lab.slug}/`}>{lab.name}</a></h2>
               <p class="lab-kind">{lab.kind}</p>
-              <p>{lab.blurb}</p>
+              <p set:html={lab.blurb.replace('S–P lag', '<span class="nowrap">S–P lag</span>')} />
               {act && <p class="lab-meta">{act.minutes}-minute classroom activity for {act.grade.toLowerCase()}{act.standards.length ? `, NGSS ${act.standards.join(' and ')}` : ''}.</p>}
               <p class="page-actions"><a class="btn primary" href={`/tools/${lab.slug}/`}>Open the lab<span class="visually-hidden">: {lab.name}</span></a>{act && <a class="btn" href={`/tools/${lab.slug}/activity/`}>Classroom activity<span class="visually-hidden">: {act.title}</span></a>}</p>
             </div>

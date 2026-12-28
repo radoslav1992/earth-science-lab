@@ -546,7 +546,7 @@ export function sceneBaseSvg() {
     out.push(`<path class="wc-phead wc-${driver}" d="${arrowHead([[px, py], [px, py], [ex, ey]], 9)}"/>`);
     if (a.label) out.push(`<text class="wc-plabel" x="${a.label[0]}" y="${a.label[1]}" text-anchor="${a.label[2]}">${esc(PROCESSES[a.process].name)}</text>`);
   }
-  out.push('<text class="wc-plabel" x="402" y="138" text-anchor="middle">Condensation</text>');
+  out.push('<text class="wc-plabel" x="421" y="138" text-anchor="end">Condensation</text>');
   out.push('</g>');
   // Labels for the places.
   out.push('<g class="wc-names">');

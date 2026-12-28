@@ -631,7 +631,7 @@ export function journeyItems(states, codes) {
   return items;
 }
 export function journeyHtml(states, codes) {
-  return journeyItems(states, codes).map(it => `<li class="rk-j-item${it.n === states.length - 1 ? ' now' : ''}"><span class="rk-j-n">${it.n === 0 ? 'Start' : it.n}<span class="visually-hidden">:</span></span><span class="rk-j-main">${it.n === 0 ? '' : `<span class="rk-j-step">${esc(it.step)}</span> <span aria-hidden="true">→</span><span class="visually-hidden">, making</span> `}<strong>${esc(it.result)}</strong> <span class="rk-j-fam rk-badge-${it.family}">${esc(FAMILY_NAMES[it.family])}</span><span class="rk-j-where">${esc(it.where)} · ${esc(it.temp)}</span></span></li>`).join('');
+  return journeyItems(states, codes).map(it => `<li class="rk-j-item${it.n === states.length - 1 ? ' now' : ''}"><span class="rk-j-n">${it.n === 0 ? 'Start' : it.n}<span class="visually-hidden">:</span></span><span class="rk-j-main">${it.n === 0 ? '' : `<span class="rk-j-step">${esc(it.step)}</span> <span aria-hidden="true">→</span><span class="visually-hidden">, making</span> `}<strong>${esc(it.result)}</strong> <span class="rk-j-fam rk-badge-${it.family}">${esc(FAMILY_NAMES[it.family])}</span><span class="rk-j-where">${esc(it.where)}. ${esc(it.temp)}</span></span></li>`).join('');
 }
 /** A compact field-guide card for the page below the tool. */
 export function guideCardHtml(id, { headingLevel = 4 } = {}) {

@@ -45,7 +45,7 @@
 .rx-heat-arrows path { fill: none; stroke: #c8321d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .rx-label { font-size: 13px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: rgba(255, 255, 255, .9); stroke-width: 4px; stroke-linejoin: round; }
 .rx-label.minor { font-size: 12px; font-weight: 500; }
-.rx-zone.on { fill: var(--miss); font-size: 14.5px; text-decoration: underline; }
+.rx-zone.on { fill: var(--miss); font-size: 14.5px; font-weight: 800; }
 .rx-trail { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-dasharray: 5 4; opacity: .75; }
 .rx-stop { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
 .rx-stop-n { font-size: 11px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: rgba(255, 255, 255, .92); stroke-width: 3px; }
@@ -197,8 +197,6 @@
 .rk-guide-card p { font-size: .98rem; margin: 0 0 4px; line-height: 1.45; }
 .rk-guide-card .rk-guide-look { font-weight: 500; }
 .rk-guide-card .rk-guide-example { color: var(--muted); }
-.rk-figure { margin: 18px 0; }
-.rk-figure figcaption { font-size: .95rem; padding: 6px 0 0; }
 .rk-table th, .rk-table td { font-size: .92rem; }
 .rk-table tbody th { color: var(--ink); font-size: .95rem; }
 .rk-table .table-wrap table { min-width: 820px; }

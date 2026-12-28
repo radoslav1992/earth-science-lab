@@ -59,7 +59,7 @@ const faq: [string, string][] = [
         <li>
           <span class="swatch" data-unit={lab.slug} aria-hidden="true"></span>
           <h3><a href={`/tools/${lab.slug}/`}>{lab.name}</a></h3>
-          <p>{lab.blurb}</p>
+          <p set:html={lab.blurb.replace('S–P lag', '<span class="nowrap">S–P lag</span>')} />
           <div class="lab-key-class">
             <span>{lab.activity.grade}, about {lab.activity.minutes} minutes</span>
             <a href={`/tools/${lab.slug}/activity/`}>Classroom activity<span class="visually-hidden">: {lab.name}</span></a>

@@ -174,4 +174,3 @@
 .rl-table th, .rl-table td { font-size: .92rem; }
 .rl-table tbody th { color: var(--ink); font-size: .95rem; }
 .rl-table .table-wrap table { min-width: 760px; }
-.rl-thumb { display: block; width: 100%; height: auto; }

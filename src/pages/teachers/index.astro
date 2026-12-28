@@ -89,7 +89,7 @@ const faq: [string, string][] = [
     <section class="section" aria-labelledby="activities">
       <h2 id="activities">Ready-made classroom activities</h2>
       <p class="measure">Each activity is a one-page worksheet that walks students through the lab, with a results table and a set of questions. Times are for a typical class working in pairs.</p>
-      <div class="table-wrap" tabindex="0" role="group" aria-label="Table">
+      <div class="table-wrap activity-table" tabindex="0" role="group" aria-label="Table">
         <table>
           <thead><tr><th scope="col">Tool</th><th scope="col">Activity</th><th scope="col">Grades</th><th scope="col">Time</th><th scope="col">Standards</th><th scope="col">Resources</th></tr></thead>
           <tbody>
@@ -171,6 +171,17 @@ const faq: [string, string][] = [
   .lab-name { display: flex; align-items: center; gap: 12px; font-weight: 700; }
   .resource-links { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 4px 18px; }
   .resource-links > :global(.classroom-share) { grid-area: 1 / 2 / 3; }
+  /* On a phone each lab becomes a short block, so the worksheet, answer key and Share button need no sideways scroll. */
+  @media (max-width: 700px) {
+    .activity-table table { min-width: 0; }
+    .activity-table :is(table, tbody) { display: block; }
+    .activity-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .activity-table tr { display: flex; flex-wrap: wrap; gap: 0 14px; padding: 12px 0 14px; border-bottom: 1px solid var(--line); }
+    .activity-table tr:last-child { border-bottom: 0; }
+    .activity-table td { padding: 0; border: 0; }
+    .activity-table td:nth-child(1), .activity-table td:nth-child(2), .activity-table td:nth-child(6) { flex: 0 0 100%; }
+    .activity-table td:nth-child(6) { padding-top: 6px; }
+  }
   .lesson { position: relative; display: grid; gap: 8px 32px; padding: 16px 0 16px 34px; border-top: var(--rule); }
   .lesson:last-child { border-bottom: var(--rule); }
   .lesson::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 18px; background: var(--bed), var(--unit); border-right: var(--rule); }

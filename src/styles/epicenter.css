@@ -131,4 +131,12 @@ details.graph-details[open] { padding-bottom: 14px; }
   .stepper { order: 3; flex-basis: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .stepper li { font-size: .84rem; }
 }
-@media (max-width: 600px) { .stepper { display: none; } .station-card { padding: 9px 10px 10px; } }
+@media (max-width: 600px) {
+  .stepper { display: none; }
+  .station-card { padding: 9px 10px 10px; }
+  /* Reset goes up beside the modes, so the bar takes two rows */
+  .finder .tool-bar .tool-set { display: contents; }
+  .finder .tool-bar [data-reset] { order: 1; }
+  .finder .tool-bar .toggle { order: 2; }
+  .finder .tool-bar [data-copy-link] { order: 3; }
+}

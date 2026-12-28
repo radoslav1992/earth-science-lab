@@ -66,4 +66,7 @@ input[type='range'] { accent-color: var(--action); }
   .tool-bar { padding: 6px 12px; min-height: 0; gap: 7px 10px; }
   .tool-panel { padding: 12px; }
   .mode-switch button { padding: 5px 11px; }
+  .tool-bar .btn.small { padding: 6px 10px; }
+  .tool-bar, .tool-bar .tool-set { gap: 6px 8px; }
+  .tool-bar .toggle { font-size: .95rem; }
 }

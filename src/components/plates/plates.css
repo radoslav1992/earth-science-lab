@@ -154,9 +154,9 @@
 
 /* Static figures and the comparison table below the tool */
 .pt-figures { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); margin: 18px 0; }
-.pt-figures figure, .pt-fig { margin: 0; }
-.pt-figures figcaption, .pt-fig figcaption { font-size: .9rem; color: var(--muted); padding: 6px 2px 0; }
-.pt-figures figcaption strong, .pt-fig figcaption strong { color: var(--ink); }
+.pt-figures figure { margin: 0; }
+.pt-figures figcaption { font-size: .9rem; color: var(--muted); padding: 6px 2px 0; }
+.pt-figures figcaption strong { color: var(--ink); }
 .pt-compare th, .pt-compare td { font-size: .92rem; }
 .pt-compare tbody th { color: var(--ink); font-size: .95rem; }
 .pt-compare tbody th small { display: block; font-weight: 500; color: var(--muted); }

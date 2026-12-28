@@ -57,7 +57,11 @@
   .pm-controls { grid-area: controls; border-left: var(--rule); }
   .pm-info { grid-area: info; border-left: var(--rule); }
   .pm-list { grid-area: list; }
-  .pm[data-mode='challenge'] .pm-main { display: block; }
+  /* Challenge: the question in the left column, the map beside it */
+  .pm[data-mode='challenge'] { display: grid; grid-template-columns: 372px minmax(0, 1fr); }
+  .pm[data-mode='challenge'] > :not(.pm-challenge, .pm-main) { grid-column: 1 / -1; }
+  .pm[data-mode='challenge'] .pm-main { display: block; border-left: var(--rule); }
+  .pm[data-mode='challenge'] .pm-choices { grid-template-columns: 1fr; }
 }
 @media (max-width: 999px) { .pm-controls { border-top: var(--rule); } .pm-layers { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } .pm-layers legend { float: left; grid-column: 1 / -1; } }
 .pm-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 12px 0 0; padding: 0; font-size: .95rem; }
@@ -87,7 +91,7 @@
 .pm-item-more { color: var(--muted); font-size: .92rem; }
 
 /* Challenge */
-.pm-challenge .tool-panel { border-bottom: var(--rule); }
+@media (max-width: 999px) { .pm-challenge .tool-panel { border-bottom: var(--rule); } }
 .pm-q-prompt { font: 700 1.2rem/1.35 var(--font-display); margin: 0 0 10px; }
 .pm-q-prompt:focus { outline: none; }
 .pm-choices { display: grid; gap: 8px; }

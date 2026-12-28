@@ -72,6 +72,7 @@
 
 /* ---------- Layout: the landscape on the left, the next move on the right, the log underneath ---------- */
 .wc-views { margin-right: auto; }
+@media (max-width: 600px) { .wc-views { order: 2; } }
 .wc-grid { display: grid; grid-template: 'stage' 'side' 'log' / minmax(0, 1fr); }
 .wc-grid > * { min-width: 0; }
 .wc-stage { grid-area: stage; }
@@ -192,9 +193,6 @@
 .wc-paths .wc-chip { white-space: nowrap; }
 .wc-driver-sun { color: var(--wc-sun); }
 .wc-driver-gravity { color: var(--wc-gravity); }
-.wc-fig { margin: 18px 0 0; }
-.wc-fig .wc-scene { border: var(--rule); }
-.wc-fig figcaption { font-size: .95rem; padding: 6px 0 0; }
 .wc-all-paths summary { min-height: 44px; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; }
 .wc-all-paths summary::-webkit-details-marker { display: none; }
 .wc-all-paths summary::before { content: '+'; font: 700 1.6rem/1 var(--font-display); color: var(--unit-deep); width: 1ch; }
