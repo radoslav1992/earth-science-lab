@@ -1,16 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import EpicenterDiagram from '../components/EpicenterDiagram.astro';
+import Contact from '../components/Contact.astro';
 import Seismogram from '../components/Seismogram.astro';
 import LearningApps from '../components/LearningApps.astro';
 import Faq from '../components/Faq.astro';
 import { site } from '../lib/site.mjs';
-import { flagship } from '../lib/learning-apps.mjs';
 import { labs, labCount, LabCount } from '../lib/labs.mjs';
+import { activities } from '../lib/activities.mjs';
+import { periodById } from '../lib/units.mjs';
+import cutaway from '../lib/cutaway.json';
 import { GUIDED, readings, picked } from '../lib/seismology.mjs';
 import { traceSeed } from '../lib/seismogram.mjs';
 
-const moreLabs = labs.filter(lab => lab.slug !== 'earthquake-epicenter');
+// The labels over the cutaway, west to east, in two rows. Each hangs above the place where that lab happens, which
+// scripts/cutaway.mjs writes to cutaway.json.
+const rows: Record<string, 1 | 2> = { 'plate-map': 2, 'plate-tectonics': 1, 'rock-cycle': 2, 'water-cycle': 1, 'earthquake-epicenter': 1, 'contour-map': 2, 'river-erosion': 1, 'rock-layers': 2 };
+const places = Object.entries(cutaway.places as Record<string, [number, number]>)
+  .map(([slug, [x, y]]) => ({ slug, x, y, row: rows[slug], name: labs.find(lab => lab.slug === slug)!.name }))
+  .sort((a, b) => a.x - b.x);
+const list = labs.map(lab => ({ ...lab, activity: activities.find(a => a.tool === lab.slug)! }));
+
+const quaternary = periodById('quaternary')!, cretaceous = periodById('cretaceous')!, jurassic = periodById('jurassic')!, triassic = periodById('triassic')!;
 const cdrIndex = 2;
 const cdr = readings(GUIDED)[cdrIndex];
 const cdrRead = picked(cdr);
@@ -25,81 +35,176 @@ const faq: [string, string][] = [
 ];
 ---
 <Layout title={site.defaultTitle} description={site.defaultDescription} section="Explore">
-  <div class="wrap">
-    <section class="hero">
-      <div>
-        <span class="eyebrow">{site.name} · {labCount} interactive labs</span>
-        <h1>Free earth science virtual labs and simulations</h1>
-        <p class="lede">{site.tagline} Hands-on earth science labs for students aged 10–16 and the teachers who teach them. Read seismograms, move tectonic plates, erode a river and learn how scientists work out what the planet is doing, all in the browser.</p>
-        <div class="page-actions">
-          <a class="btn primary" href="/tools/earthquake-epicenter/">Find an earthquake’s epicenter</a>
-          <a class="btn" href="/teachers/">For teachers</a>
-        </div>
-        <p class="muted">From the makers of <a href={flagship.url + '/'}>{flagship.name}</a>.</p>
-      </div>
-      <figure class="hero-art" style="margin:0">
-        <EpicenterDiagram label="Map from the Epicenter Finder: circles around three seismograph stations meet at the earthquake's epicenter." />
-        <figcaption>Three stations, three circles, one epicenter.</figcaption>
-      </figure>
-    </section>
+  <div class="home-head">
+    <h1>Free earth science virtual labs and simulations</h1>
+    <p>{site.tagline} Hands-on earth science labs for students aged 10–16 and the teachers who teach them.</p>
+  </div>
 
-    <section class="section prose">
-      <h2>Labs you can change</h2>
-      <p>Every lab here is a small, working model of a piece of the Earth system. Instead of reading that P waves outrun S waves, you measure the gap yourself and use it to find an earthquake. Instead of memorizing a rule, you see where it comes from and when it stops working.</p>
-    </section>
+  <nav class="cutaway" aria-label="Labs in the landscape" data-cutaway>
+    <div class="cutaway-sheet" style={`--w:${cutaway.width};--h:${cutaway.height}`}>
+      <img src="/cutaway.svg" width={cutaway.width} height={cutaway.height} alt="A slice through Earth. From left to right: a mid-ocean ridge, a seafloor plate sinking into a trench, a volcano above its magma chamber, rain falling on folded and faulted mountains, an earthquake deep on a fault, a river winding to a delta, and flat layers of rock under a second sea." />
+      {places.map(({ slug, x, y, row, name }) => (
+        <a class={`place row-${row}`} href={`/tools/${slug}/`} style={`--x:${x};--y:${y}`}><span>{name}</span></a>
+      ))}
+    </div>
+  </nav>
 
-    <section class="section" aria-labelledby="featured">
-      <div class="featured">
+  <section class="wrap lab-key" aria-labelledby="all-labs">
+    <div class="lab-key-head">
+      <h2 id="all-labs">{LabCount} labs in this landscape</h2>
+      <p>Read seismograms, move tectonic plates, erode a river and learn how scientists work out what the planet is doing, all in the browser. <a href="/tools/">See all {labCount} earth science labs and simulations side by side</a>.</p>
+    </div>
+    <ul>
+      {list.map(lab => (
+        <li>
+          <span class="swatch" data-unit={lab.slug} aria-hidden="true"></span>
+          <h3><a href={`/tools/${lab.slug}/`}>{lab.name}</a></h3>
+          <p>{lab.blurb}</p>
+          <div class="lab-key-class">
+            <span>{lab.activity.grade}, about {lab.activity.minutes} minutes</span>
+            <a href={`/tools/${lab.slug}/activity/`}>Classroom activity<span class="visually-hidden">: {lab.name}</span></a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="ground" style={`--ground:${quaternary.color}`} aria-labelledby="change">
+    <Contact color={quaternary.color} seed={2} />
+    <div class="wrap">
+      <p class="ground-age"><strong>{quaternary.name}</strong>, {quaternary.age}. The colors down this page are the ones geologists use for each period, youngest at the top.</p>
+      <div class="ground-cols">
         <div>
-          <span class="badge">Live now</span>
-          <h2 id="featured" style="margin-top:12px">Earthquake Epicenter Finder</h2>
+          <h2 id="change">Labs you can change</h2>
+          <p>Every lab here is a small, working model of a piece of the Earth system. Instead of reading that P waves outrun S waves, you measure the gap yourself and use it to find an earthquake. Instead of memorizing a rule, you see where it comes from and when it stops working.</p>
+          <h3>Earthquake Epicenter Finder</h3>
           <p>Three seismograph stations recorded the same earthquake. Mark the P and S waves, turn each S–P lag into a distance, and draw three circles to triangulate where it began.</p>
-          <ul class="checklist">
+          <ul>
             <li>Guided mode with hints, a three-quake scored Challenge, and an Explore mode where you drag the quake</li>
             <li>Travel-time graph, the × 8.4 rule and an optional magnitude estimate</li>
             <li>Printable one-page activity with a teacher answer key</li>
           </ul>
           <div class="page-actions">
-            <a class="btn primary" href="/tools/earthquake-epicenter/">Open the Epicenter Finder</a>
+            <a class="btn primary" href="/tools/earthquake-epicenter/">Find an earthquake’s epicenter</a>
             <a class="btn" href="/tools/earthquake-epicenter/activity/">Classroom activity<span class="visually-hidden">: Earthquake Epicenter Finder</span></a>
           </div>
         </div>
-        <figure style="margin:0">
+        <figure class="home-trace">
           <Seismogram p={cdr.p} s={cdr.s} seed={traceSeed(1, cdrIndex)} picks={{ p: cdrRead.p, s: cdrRead.s }} label={`Cedar Ridge seismogram: the P wave arrives at ${cdrRead.p.toFixed(1)} seconds and the S wave at ${cdrRead.s.toFixed(1)} seconds.`} />
-          <figcaption class="muted" style="margin-top:8px;font-size:.92rem">Cedar Ridge: S–P lag {cdrRead.lag.toFixed(1)} s × 8.4 ≈ {Math.round(cdrRead.km)} km from the quake.</figcaption>
+          <figcaption>Cedar Ridge: S–P lag {cdrRead.lag.toFixed(1)} s × 8.4 ≈ {Math.round(cdrRead.km)} km from the quake.</figcaption>
         </figure>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section" aria-labelledby="more-labs">
-      <span class="eyebrow">{LabCount} labs</span>
-      <h2 id="more-labs">More labs to explore</h2>
-      <div class="grid-3 new-labs">
-        {moreLabs.map(lab => (
-          <div class="card">
-            <span class="eyebrow">{lab.topic}</span>
-            <h3>{lab.name}</h3>
-            <p>{lab.blurb}</p>
-            <p class="page-actions"><a class="btn primary" href={`/tools/${lab.slug}/`}>Open the lab<span class="visually-hidden">: {lab.name}</span></a> <a class="btn" href={`/tools/${lab.slug}/activity/`}>Classroom activity<span class="visually-hidden">: {lab.name}</span></a></p>
-          </div>
-        ))}
+  <section class="ground" style={`--ground:${cretaceous.color}`} aria-labelledby="why">
+    <Contact color={cretaceous.color} seed={7} />
+    <div class="wrap">
+      <p class="ground-age"><strong>{cretaceous.name}</strong>, {cretaceous.age}</p>
+      <div class="hang">
+        <h2 id="why">Why Earth Science Lab</h2>
+        <div>
+          <dl class="why">
+            <div><dt>Fits a class period</dt><dd>Each lab comes with a 10–15 minute activity: a one-page worksheet and an answer key.</dd></div>
+            <div><dt>Real methods, honest models</dt><dd>Students use the methods scientists use, and each lab says plainly what its model simplifies.</dd></div>
+            <div><dt>No logins, Chromebook-ready</dt><dd>Nothing to install and no accounts. Share a lab to Google Classroom in one click.</dd></div>
+            <div><dt>Numbers you can trust</dt><dd>Answer keys are calculated by the same code that runs the lab, and automated tests check them.</dd></div>
+          </dl>
+          <div class="page-actions"><a class="btn" href="/teachers/">For teachers: classroom activities and standards</a></div>
+        </div>
       </div>
-      <p style="margin-top:18px"><a href="/tools/">See all {labCount} earth science labs and simulations side by side →</a></p>
-    </section>
+    </div>
+  </section>
 
-    <section class="section" aria-labelledby="why">
-      <span class="eyebrow">For teachers</span>
-      <h2 id="why">Why Earth Science Lab</h2>
-      <div class="why-grid">
-        <div class="card"><h3>Fits a class period</h3><p class="muted">Each lab comes with a 10–15 minute activity: a one-page worksheet and an answer key.</p></div>
-        <div class="card"><h3>Real methods, honest models</h3><p class="muted">Students use the methods scientists use, and each lab says plainly what its model simplifies.</p></div>
-        <div class="card"><h3>No logins, Chromebook-ready</h3><p class="muted">Nothing to install and no accounts. Share a lab to Google Classroom in one click.</p></div>
-        <div class="card"><h3>Numbers you can trust</h3><p class="muted">Answer keys are calculated by the same code that runs the lab, and automated tests check them.</p></div>
-      </div>
-      <p style="margin-top:18px"><a href="/teachers/">See classroom activities and standards →</a></p>
-    </section>
+  <section class="ground" style={`--ground:${jurassic.color}`} aria-label="Questions">
+    <Contact color={jurassic.color} seed={3} eroded={false} />
+    <div class="wrap">
+      <p class="ground-age"><strong>{jurassic.name}</strong>, {jurassic.age}</p>
+      <Faq items={faq} />
+    </div>
+  </section>
 
-    <Faq items={faq} />
-    <LearningApps />
-  </div>
+  <section class="ground dark" style={`--ground:${triassic.color}`} aria-label="Sibling labs">
+    <Contact color={triassic.color} seed={5} eroded={false} />
+    <div class="wrap">
+      <p class="ground-age"><strong>{triassic.name}</strong>, {triassic.age}</p>
+      <LearningApps />
+    </div>
+  </section>
 </Layout>
+
+<script>
+  // On narrow screens the landscape is wider than the window: open it on the trench and the volcano.
+  const pan = document.querySelector<HTMLElement>('[data-cutaway]');
+  if (pan && pan.scrollWidth > pan.clientWidth) pan.scrollLeft = pan.scrollWidth * 0.2;
+</script>
+
+<style>
+  .home-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 32px; max-width: 1372px; margin: 0 auto; padding: 18px 24px 0; }
+  .home-head h1 { margin: 0; }
+  .home-head p { margin: 0; }
+
+  .cutaway { overflow: auto hidden; border-bottom: var(--rule); container-type: inline-size; }
+  .cutaway-sheet { position: relative; --u: calc(max(100cqw, 1280px) / var(--w)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+  .cutaway-sheet img { display: block; width: 100%; height: 100%; }
+  /* A label, its leader line (the left border) and the point it marks. The line is part of the link. */
+  .place { position: absolute; left: calc(var(--x) * var(--u) - 1px); top: var(--top); height: calc(var(--y) * var(--u) - var(--top)); color: var(--ink); text-decoration: none; font-weight: 700; pointer-events: none; }
+  .place::before { content: ''; position: absolute; left: 0; top: 22px; bottom: 0; width: 2px; background: var(--ink); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .85); }
+  .place::after { content: ''; position: absolute; left: -4px; bottom: -5px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2.5px solid var(--ink); }
+  .place span { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px 0 9px; white-space: nowrap; font-size: 1rem; line-height: 1; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; pointer-events: auto; }
+  .place::before { top: 13px; }
+  .place:hover span { background: var(--ink); color: #fff; text-decoration: none; }
+  .place:hover::after { background: var(--ink); }
+  .place:focus-visible { outline: none; box-shadow: none; }
+  .place:focus-visible span { outline: 3px solid var(--ink); outline-offset: -3px; background: #fff; }
+  /* The rock cycle label reads leftward from its line, so the water cycle line has room. */
+  .place[href*='rock-cycle'] span { position: absolute; right: 0; padding: 0 9px 0 6px; }
+  .row-1 { --top: 6px; }
+  .row-2 { --top: 46px; }
+
+  .lab-key { padding-top: 40px; padding-bottom: 60px; }
+  .lab-key-head { display: grid; gap: 4px 48px; margin-bottom: 14px; }
+  .lab-key-head p { margin: 0; max-width: 72ch; }
+  .lab-key ul { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
+  .lab-key li { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 2px 18px; align-items: start; padding: 16px 0; margin: 0; border-bottom: 1px solid var(--line); }
+  .lab-key .swatch { grid-row: span 3; margin-top: 2px; }
+  .lab-key h3 { margin: 0; font-size: 1.2rem; }
+  .lab-key h3 a { display: inline-block; padding: 4px 0; color: var(--ink); text-decoration-thickness: 1.5px; }
+  .lab-key h3 a:hover { color: var(--water-deep); }
+  .lab-key li p { margin: 0; }
+  .lab-key-class { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
+  .lab-key-class a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  @media (min-width: 1040px) {
+    .lab-key-head { grid-template-columns: 342px minmax(0, 1fr); align-items: baseline; }
+    .lab-key li { grid-template-columns: 60px 300px minmax(0, 1fr) 244px; }
+    .lab-key .swatch { grid-row: auto; }
+    .lab-key-class { display: grid; }
+    .lab-key-class a { min-height: 44px; }
+  }
+
+  .ground { position: relative; background: var(--ground); padding: 20px 0 76px; }
+  .ground.dark { color: #fff; }
+  .ground.dark :global(:focus-visible) { outline-color: #fff; box-shadow: none; }
+  .ground :global(a:not(.btn)) { color: inherit; }
+  .ground-age { margin: 0 0 26px; font-size: 1rem; }
+  .ground-cols { display: grid; gap: 26px 56px; }
+  @media (min-width: 940px) { .ground-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; } }
+  .hang { display: grid; gap: 8px 48px; }
+  @media (min-width: 1040px) { .hang { grid-template-columns: var(--hang); } }
+  .home-trace { margin: 0; }
+  .home-trace figcaption { margin-top: 8px; font-weight: 600; }
+  .why { margin: 0; display: grid; gap: 22px 44px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .why dt { font: 700 1.15rem/1.3 var(--font-display); }
+  .why dd { margin: 4px 0 0; }
+  .ground :global(.faq) { padding: 0; }
+  .ground :global(.faq details) { border-color: var(--ink); }
+  /* The last ground runs down to the footer's own contact. */
+  .ground:last-of-type { margin-bottom: -88px; padding-bottom: 104px; }
+
+  @media (max-width: 760px) {
+    .home-head { padding: 14px 16px 2px; }
+    .home-head h1 { font-size: 1.6rem; }
+    .lab-key li { gap: 2px 14px; grid-template-columns: 44px minmax(0, 1fr); }
+    .lab-key .swatch { width: 44px; height: 30px; }
+  }
+</style>

@@ -5,10 +5,12 @@ import AdSlot from '../components/AdSlot.astro';
 import ConsentDefaults from '../components/ConsentDefaults.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import SharePrompt from '../components/SharePrompt.astro';
+import Contact from '../components/Contact.astro';
 import { site } from '../lib/site.mjs';
 import { anyAds } from '../lib/ads.mjs';
 import { learningApps, currentApp, flagship } from '../lib/learning-apps.mjs';
 import { labBySection } from '../lib/labs.mjs';
+import { PERIODS } from '../lib/units.mjs';
 import { isIndexable } from '../lib/indexing.mjs';
 import { waitlistConfig } from '../lib/waitlist.mjs';
 
@@ -66,7 +68,7 @@ const sisterApps = learningApps.filter(app => app.id !== currentApp && app.url);
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex,follow" />}
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#f6efe3" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -76,14 +78,13 @@ const sisterApps = learningApps.filter(app => app.id !== currentApp && app.url);
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Earth Science Lab: three seismograph circles meeting at an earthquake epicenter on a map" />
+    <meta property="og:image:alt" content="Earth Science Lab: a cutaway of the ground with an ocean trench, a volcano, folded rock layers and a river delta" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" />
+    <link rel="preload" href="/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/national-park-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     {structured.map(data => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     <slot name="head" />
     {site.analyticsId && (
@@ -100,35 +101,39 @@ const sisterApps = learningApps.filter(app => app.id !== currentApp && app.url);
     <a class="skip" href="#main">Skip to content</a>
     <header class="header">
       <a class="brand" href="/" aria-label={`${site.name} home`}>
-        <img src="/favicon.svg" width="36" height="36" alt="" />
-        <span>Earth Science <span class="brand-accent">Lab</span></span>
+        <img src="/favicon.svg" width="30" height="30" alt="" />
+        <span>Earth Science Lab</span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         {nav.map(([name, url]) => <a href={url} aria-current={activeNav === name ? 'page' : undefined}>{name}</a>)}
       </nav>
     </header>
+    {!lab && !isHome && <div class="period-ribbon" aria-hidden="true">{PERIODS.map(p => <i style={`background:${p.color}`}></i>)}</div>}
     <main id="main"><slot /></main>
     {ads && <AdSlot type="leaderboard" />}
     <footer class="footer">
-      <div class="footer-top">
+      <Contact color="#1a1a1a" seed={4} />
+      <div class="footer-in">
         <div>
-          <a href="/" class="brand"><img src="/favicon.svg" width="30" height="30" alt="" /><span>Earth Science <span class="brand-accent">Lab</span></span></a>
+          <a href="/" class="brand"><img src="/favicon.svg" width="30" height="30" alt="" /><span>Earth Science Lab</span></a>
           <p class="footer-tagline">{site.tagline}</p>
+          <p class="footer-maker">Part of <a href="https://classroomlabs.org">Classroom Labs</a>, from the makers of <a href={flagship.url + '/'}>{flagship.name}</a></p>
         </div>
-        <p class="footer-maker">Part of <a href="https://classroomlabs.org">Classroom Labs</a>, from the makers of <a href={flagship.url + '/'}>{flagship.name}</a></p>
+        <div class="footer-list">
+          <a href="/tools/">All labs</a>
+          <a href="/teachers/">For teachers</a>
+          <a href="/about/">About</a>
+          <a href="/privacy/">Privacy policy</a>
+          {consentNeeded && <button type="button" class="footer-link-button" data-cookie-settings>Cookie settings</button>}
+          <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+        </div>
+        <nav aria-labelledby="footer-apps">
+          <h2 id="footer-apps">More free learning apps</h2>
+          <div class="footer-list two">
+            {sisterApps.map(app => <a href={app.url + '/'}>{app.name}</a>)}
+          </div>
+        </nav>
       </div>
-      <div class="footer-links">
-        <a href="/tools/">All labs</a>
-        <a href="/teachers/">For teachers</a>
-        <a href="/about/">About</a>
-        <a href="/privacy/">Privacy policy</a>
-        {consentNeeded && <button type="button" class="footer-link-button" data-cookie-settings>Cookie settings</button>}
-        <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
-      </div>
-      <nav class="footer-apps" aria-label="More free learning apps">
-        <strong>More free learning apps</strong>
-        {sisterApps.map(app => <a href={app.url + '/'}>{app.name}</a>)}
-      </nav>
     </footer>
     {consentNeeded && <ConsentBanner ads={anyAds} />}
     {waitlist.enabled && <SharePrompt />}

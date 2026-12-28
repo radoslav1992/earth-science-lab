@@ -1,0 +1,69 @@
+/* The frame every lab shares: a map sheet with a neat line, a key bar on top and panels separated by lines.
+   Each lab's own stylesheet adds only what is different about it. */
+.tool { position: relative; border: 2px solid var(--ink); background: #fff; scroll-margin-top: 8px; }
+.tool [hidden] { display: none !important; }
+
+/* The bar: modes first, then what the lab changes, then links */
+.tool-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 56px; padding: 5px 12px; background: var(--unit-tint); border-bottom: var(--rule); }
+.tool-set { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-width: 0; }
+.tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.tool-label { font-size: .95rem; font-weight: 700; }
+.tool .btn.small { min-height: 44px; background-color: #fff; }
+.tool .btn.small:hover:not(:disabled) { background-color: var(--ink); }
+
+.mode-switch { display: inline-flex; border: var(--rule); border-radius: 6px; background: #fff; overflow: hidden; }
+.mode-switch button { min-height: 44px; padding: 5px 13px; border: 0; background: #fff; font-weight: 600; font-size: .98rem; line-height: 1.15; cursor: pointer; }
+.mode-switch button + button { border-left: var(--rule); }
+.mode-switch button:hover:not(:disabled) { background: var(--fill); }
+.mode-switch button[aria-pressed='true'], .mode-switch button[aria-pressed='true']:hover:not(:disabled) { background: var(--ink); color: #fff; }
+.mode-switch button:focus-visible { outline-offset: -4px; box-shadow: inset 0 0 0 6px #fff; }
+.mode-switch button[aria-pressed='true']:focus-visible { outline-color: #fff; box-shadow: none; }
+
+.toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 1rem; cursor: pointer; }
+.toggle input { flex: none; width: 20px; height: 20px; accent-color: var(--action); margin: 0; }
+input[type='range'] { accent-color: var(--action); }
+
+/* A choice in a set too long for one joined switch */
+.chip { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 5px 13px; border: 1.5px solid #8a8a8a; border-radius: 6px; background: #fff; font-weight: 600; font-size: .98rem; line-height: 1.15; text-align: left; cursor: pointer; }
+.chip:hover:not(:disabled) { border-color: var(--ink); background: var(--fill); }
+.chip[aria-pressed='true'], .chip[aria-pressed='true']:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* Panels sit side by side on one sheet. Lines divide them, not boxes. */
+.tool-panel { min-width: 0; margin: 0; padding: 14px 16px; }
+.tool-panel h3 { font-size: 1.12rem; margin: 0 0 .4em; }
+.tool-panel > :last-child { margin-bottom: 0; }
+.tool-panel + .tool-panel { border-top: var(--rule); }
+.tool .note { margin: 0; border-width: 0 0 1.5px; }
+.tool-hint { margin: 0; padding: 10px 14px; background: var(--unit-tint); }
+
+/* Fields */
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.field > span, .field > label { font-size: .92rem; font-weight: 600; }
+.tool :is(input[type='number'], input[type='text'], input[readonly], select) { min-height: 44px; padding: 6px 10px; border: var(--rule); border-radius: 4px; background: #fff; }
+.field input { width: 100%; }
+.field output { min-height: 44px; display: flex; align-items: center; font-weight: 700; font-size: 1.1rem; }
+.share-field { display: block; width: 100%; margin-top: 8px; }
+
+/* Challenge mode */
+.challenge-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; padding: 9px 16px; background: var(--ink); color: #fff; }
+.challenge-bar strong { font-family: var(--font-display); font-size: 1.15rem; }
+.challenge-bar .muted-inverse { color: #d6d6d6; }
+.tool-answer { justify-content: flex-start; text-align: left; font-weight: 600; }
+.tool-answer:disabled { opacity: 1; cursor: default; }
+.tool-answer:disabled:hover { background: #fff; color: var(--ink); }
+.tool .tool-answer.right, .tool .tool-answer.right:disabled:hover { background: var(--good-tint); border-color: var(--good); color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.tool .tool-answer.wrong, .tool .tool-answer.wrong:disabled:hover { background: var(--miss-tint); border-color: var(--miss); color: var(--miss); }
+.tool-answer.right::after { content: '✓'; margin-left: auto; padding-left: 10px; }
+.tool-answer.wrong::after { content: '✗'; margin-left: auto; padding-left: 10px; }
+.tool-feedback { margin: 12px 0; padding: 12px 14px; border-left: 6px solid var(--ink); }
+.tool-feedback:focus { outline: none; }
+.tool-feedback.good { background: var(--good-tint); border-color: var(--good); }
+.tool-feedback.miss { background: var(--miss-tint); border-color: var(--miss); }
+.tool-score { font: 700 1.6rem/1.2 var(--font-display); color: var(--good); }
+
+@media (max-width: 760px) {
+  .tool { border-width: 2px 0; }
+  .tool-bar { padding: 6px 12px; min-height: 0; gap: 7px 10px; }
+  .tool-panel { padding: 12px; }
+  .mode-switch button { padding: 5px 11px; }
+}
