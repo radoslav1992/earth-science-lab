@@ -52,7 +52,9 @@
 @media (max-width: 600px) {
   .xs-label { font-size: 21px; stroke-width: 5px; }
   .xs-label.minor, .xs-label.wide, .xs-leader.minor { display: none; }
-  .xs-axis { font-size: 19px; }
+  /* Clear of the screen edge; the tick gives its room to the bigger number. */
+  .xs-axis { font-size: 18px; transform: translateX(4px); }
+  .xs-tick { display: none; }
   .xs-axis-title { display: none; }
 }
 
