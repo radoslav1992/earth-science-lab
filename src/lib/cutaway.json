@@ -1,0 +1,38 @@
+{
+  "width": 1600,
+  "height": 676,
+  "places": {
+    "plate-tectonics": [
+      374,
+      427
+    ],
+    "plate-map": [
+      46,
+      377
+    ],
+    "rock-cycle": [
+      566,
+      179
+    ],
+    "water-cycle": [
+      722,
+      164
+    ],
+    "contour-map": [
+      1056,
+      145
+    ],
+    "earthquake-epicenter": [
+      951,
+      220
+    ],
+    "river-erosion": [
+      1332,
+      294
+    ],
+    "rock-layers": [
+      1420,
+      446
+    ]
+  }
+}
