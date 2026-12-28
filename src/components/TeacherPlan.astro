@@ -17,7 +17,6 @@ const hostname = new URL(site.url).hostname;
 <section class="section teacher-plan" id={SECTION_ID} aria-labelledby="teacher-plan-heading">
   <div class="teacher-plan-grid">
     <div class="teacher-plan-pitch">
-      <span class="eyebrow">Teacher plan</span>
       <h2 id="teacher-plan-heading">Help shape a plan for teachers</h2>
       <p>Earth Science Lab stays free for students. Every lab, worksheet and answer key that is free today stays free, with no accounts.</p>
       <p>We’re planning a paid plan for teachers and schools, with things like:</p>
@@ -30,7 +29,7 @@ const hostname = new URL(site.url).hostname;
       <p>Nothing is decided yet, including the price. Join the list to be asked first and to tell us what would really help your class. We’ll only email you about the teacher plan.</p>
     </div>
 
-    <form class="card waitlist-form" method="post" action={endpoint} data-waitlist-form data-contact={site.contactEmail}>
+    <form class="waitlist-form" method="post" action={endpoint} data-waitlist-form data-contact={site.contactEmail}>
       <div class="waitlist-field">
         <label for="waitlist-email">Email address</label>
         <input id="waitlist-email" type="email" name="email" required maxlength="254" autocomplete="email" spellcheck="false" />
@@ -163,21 +162,20 @@ const hostname = new URL(site.url).hostname;
   .teacher-plan-grid { display: grid; gap: 24px 40px; align-items: start; }
   @media (min-width: 900px) { .teacher-plan-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
   .teacher-plan-pitch { max-width: 62ch; }
-  .waitlist-form { display: grid; gap: 18px; padding: 24px; box-shadow: var(--shadow); }
+  .waitlist-form { display: grid; gap: 18px; padding: 24px; }
   .waitlist-field { display: grid; gap: 6px; min-width: 0; }
   .waitlist-field label, .waitlist-choices legend { font-weight: 700; }
   .waitlist-optional { font-weight: 400; color: var(--muted); }
-  .waitlist-field input, .waitlist-field select { width: 100%; min-height: 46px; padding: 10px 12px; border: 1.5px solid #b9a98f; border-radius: 10px; background: #fff; }
-  .waitlist-field input::placeholder { color: #857a6c; }
-  .waitlist-field input:focus-visible, .waitlist-field select:focus-visible { border-color: var(--lava-fill); }
+  .waitlist-field input, .waitlist-field select { width: 100%; min-height: 46px; padding: 10px 12px; border: var(--rule); border-radius: 4px; background: #fff; }
+  .waitlist-field input::placeholder { color: #6b6b6b; }
   .waitlist-pair { display: grid; gap: 18px; }
   @media (min-width: 560px) { .waitlist-pair { grid-template-columns: 1fr 1fr; } }
   .waitlist-choices { margin: 0; padding: 0; border: 0; display: grid; gap: 2px; min-width: 0; }
   .waitlist-choices legend { padding: 0; margin-bottom: 6px; }
   .waitlist-inline { grid-template-columns: repeat(auto-fit, minmax(110px, max-content)); column-gap: 18px; }
   .waitlist-check { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; cursor: pointer; line-height: 1.4; }
-  .waitlist-check input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--lava-fill); cursor: pointer; }
-  .waitlist-consent { padding: 12px 14px; border-radius: 10px; background: var(--sand); }
+  .waitlist-check input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--action); cursor: pointer; }
+  .waitlist-consent { padding: 12px 14px; background: var(--panel); }
   .waitlist-hp { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .waitlist-turnstile { min-height: 65px; }
   .waitlist-noscript { margin: 0; font-size: .95rem; color: var(--muted); }
@@ -185,10 +183,10 @@ const hostname = new URL(site.url).hostname;
   .waitlist-message { width: 100%; margin: 0; min-height: calc(3.2em + 22px); font-weight: 500; }
   @media (max-width: 560px) { .waitlist-message { min-height: calc(4.8em + 22px); } }
   .waitlist-message:focus { outline: none; }
-  .waitlist-message:focus-visible { outline: 3px solid var(--lava-fill); outline-offset: 3px; }
-  .waitlist-message:not(:empty) { padding: 10px 14px; border-radius: 10px; border-left: 4px solid; }
-  .waitlist-message[data-kind='success'] { background: var(--ocean-tint); border-color: var(--ocean); color: #173f43; }
-  .waitlist-message[data-kind='error'] { background: var(--lava-tint); border-color: var(--lava-fill); color: #6f2f16; }
+  .waitlist-message:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .waitlist-message:not(:empty) { padding: 10px 14px; border-left: 6px solid; }
+  .waitlist-message[data-kind='success'] { background: var(--good-tint); border-color: var(--good); }
+  .waitlist-message[data-kind='error'] { background: var(--miss-tint); border-color: var(--miss); }
   .waitlist-form[aria-busy='true'] [data-waitlist-submit] { cursor: progress; }
   @media (max-width: 420px) { .waitlist-form { margin: 0 -8px; padding: 20px 12px; } }
   @media print { .teacher-plan { display: none; } }

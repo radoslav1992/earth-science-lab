@@ -77,8 +77,7 @@ const faq: [string, string][] = [
 ---
 <Layout title="Earth Science Lab for Teachers: Free Activities & Answer Keys" description={`${LabCount} free earth science labs with printable worksheets and answer keys: earthquakes, plates, maps, rivers, rock layers, water and rock cycles. No logins.`} section="For teachers" ads={false} crumbs={[['For teachers']]}>
   <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">For teachers</span>
+    <div class="page-head">
       <h1>Earth Science Lab for teachers</h1>
       <p class="lede">Free interactive earth science labs with a printable student activity and an answer key for each. Students need no accounts, and the labs run on school Chromebooks with nothing to install.</p>
       <div class="page-actions">
@@ -89,19 +88,19 @@ const faq: [string, string][] = [
 
     <section class="section" aria-labelledby="activities">
       <h2 id="activities">Ready-made classroom activities</h2>
-      <p class="prose">Each activity is a one-page worksheet that walks students through the lab, with a results table and a set of questions. Times are for a typical class working in pairs.</p>
-      <div class="table-wrap">
+      <p class="measure">Each activity is a one-page worksheet that walks students through the lab, with a results table and a set of questions. Times are for a typical class working in pairs.</p>
+      <div class="table-wrap" tabindex="0" role="group" aria-label="Table">
         <table>
           <thead><tr><th scope="col">Tool</th><th scope="col">Activity</th><th scope="col">Grades</th><th scope="col">Time</th><th scope="col">Standards</th><th scope="col">Resources</th></tr></thead>
           <tbody>
             {activities.map(act => (
               <tr>
-                <td><a href={`/tools/${act.tool}/`}>{act.toolName}</a></td>
+                <td><span class="lab-name"><span class="swatch small" data-unit={act.tool} aria-hidden="true"></span><a href={`/tools/${act.tool}/`}>{act.toolName}</a></span></td>
                 <td>{act.title}</td>
                 <td class="nowrap">{act.grade}</td>
                 <td class="nowrap">{act.minutes} min</td>
                 <td>{act.standards.length ? act.standards.map((code, i) => <>{i > 0 && ', '}<span class="nowrap">{code}</span></>) : 'Map-reading skills'}</td>
-                <td class="resources"><a href={`/tools/${act.tool}/activity/`}>Student worksheet</a><br /><a href={`/teachers/answers/${act.tool}/`}>Answer key</a><br /><ClassroomShare url={toolUrl(act)} label={act.toolName} /></td>
+                <td class="resources"><div class="resource-links"><a href={`/tools/${act.tool}/activity/`}>Student worksheet</a><a href={`/teachers/answers/${act.tool}/`}>Answer key</a><ClassroomShare url={toolUrl(act)} label={act.toolName} /></div></td>
               </tr>
             ))}
           </tbody>
@@ -122,14 +121,16 @@ const faq: [string, string][] = [
 
     <section class="section" aria-labelledby="lesson-notes">
       <h2 id="lesson-notes">Opening and closing each lab</h2>
-      <div class="grid-3">
+      <div class="lesson-list">
         {activities.filter(act => lessonNotes[act.tool]).map(act => (
-          <div class="card">
-            <h3><a href={`/tools/${act.tool}/`}>{act.toolName}</a></h3>
+          <div class="lesson" data-unit={act.tool}>
+            <div class="lesson-lab">
+              <h3><a href={`/tools/${act.tool}/`}>{act.toolName}</a></h3>
+              <p><a href={`/teachers/answers/${act.tool}/`}>Answer key<span class="visually-hidden"> for the {act.toolName}</span></a></p>
+            </div>
             <p><strong>Hook:</strong> {lessonNotes[act.tool].hook}</p>
             <p><strong>Debrief:</strong> {lessonNotes[act.tool].debrief}</p>
-            <p class="muted"><strong>Tip:</strong> {lessonNotes[act.tool].tip}</p>
-            <p><a href={`/teachers/answers/${act.tool}/`}>Answer key →</a></p>
+            <p><strong>Tip:</strong> {lessonNotes[act.tool].tip}</p>
           </div>
         ))}
       </div>
@@ -143,16 +144,16 @@ const faq: [string, string][] = [
     </section>
 
     <section class="section">
-      <div class="grid-3">
-        <div class="card">
+      <div class="compare">
+        <div>
           <h3>Chromebooks, no logins</h3>
           <p>Runs in Chrome on Chromebooks and Safari on iPads, with nothing to install and no accounts. Every control works with a keyboard, and in the Epicenter Finder arrival times and distances can be typed instead of dragged.</p>
         </div>
-        <div class="card">
+        <div>
           <h3>Student privacy</h3>
           <p>Students never enter a name or any personal details, and nothing about them is sent to us. The Contour Map Playground keeps a student’s sculpted landscape in that browser only. {tracking} Details are in the <a href="/privacy/">privacy policy</a>.</p>
         </div>
-        <div class="card">
+        <div>
           <h3>Print-ready</h3>
           <p>Each worksheet and answer key prints on a single page. Use the Print button on each page, or paste the questions into your own Classroom assignment.</p>
         </div>
@@ -161,6 +162,19 @@ const faq: [string, string][] = [
 
     {waitlist.enabled && <TeacherPlan endpoint={waitlist.endpoint} siteKey={waitlist.siteKey} pageUrl={new URL('/teachers/', Astro.site).href} />}
 
-    <Faq items={faq} title="Questions teachers ask" eyebrow="Teacher FAQ" />
+    <Faq items={faq} title="Questions teachers ask" />
   </div>
 </Layout>
+
+<style>
+  .measure { max-width: 72ch; }
+  .lab-name { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+  .resource-links { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 4px 18px; }
+  .resource-links > :global(.classroom-share) { grid-area: 1 / 2 / 3; }
+  .lesson { position: relative; display: grid; gap: 8px 32px; padding: 16px 0 16px 34px; border-top: var(--rule); }
+  .lesson:last-child { border-bottom: var(--rule); }
+  .lesson::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 18px; background: var(--bed), var(--unit); border-right: var(--rule); }
+  .lesson p, .lesson h3 { margin: 0; }
+  .lesson-lab a { display: inline-block; padding: 3px 0; }
+  @media (min-width: 900px) { .lesson { grid-template-columns: 250px 1fr 1fr 1fr; } }
+</style>
